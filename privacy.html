@@ -65,39 +65,54 @@ footer a { color:var(--muted); text-decoration:none; }
 <main><div class="wrap">
   <div class="eyebrow">Privacy policy</div>
   <h1>What leaves your phone</h1>
-  <p class="lede">RuneRun has no accounts. Your character, your runs, your routes and your settings are stored on your phone and nowhere else.</p>
-  <p>Last updated 23 September 2026.</p>
+  <p class="lede">Your character, your runs, your routes and your settings are stored on your phone and nowhere else. What reaches our server is a small usage log and, if you choose to sign in, your Google name and email.</p>
+  <p>Last updated 25 November 2026.</p>
 
   <h2>What the app sends, and why</h2>
-  <p>To play a run, RuneRun has to send a few things to other services. None of it includes your name, email address, phone number or any ID that points to you.</p>
+  <p>To play a run, RuneRun has to send a few things to other services. None of it includes your name, email address or phone number.</p>
   <div class="card">
-    <p><strong>Your approximate area, to OpenStreetMap.</strong> When a run starts, the app asks public OpenStreetMap servers for the streets in a box of about 2 km around you, so it can put runes on real roads. Your exact GPS position is never sent. It is used on the phone to measure distance and pace.</p>
+    <p><strong>Your approximate area, to OpenStreetMap.</strong> When a run starts, the app asks public OpenStreetMap servers for the streets in a box of about 2 km around you, so it can draw the map you run on. Your exact GPS position is never sent. It is used on the phone to measure distance and pace.</p>
   </div>
   <div class="card">
-    <p><strong>The scene and your choice, to the story and voice services.</strong> When you tap a rune or a choice, the app sends the current scene, your character sheet and the option you tapped to Anthropic, which writes the next part of the story, and the story text to Google Cloud Text-to-Speech, which reads it aloud. The places in the story are made up. Your real location is not included.</p>
+    <p><strong>The scene and your choice, to the story and voice services.</strong> When you tap a rune or a choice, the app sends the current scene, your character sheet and the option you tapped to Anthropic, which writes the next part of the story, and the story text to Google Cloud Text-to-Speech, which reads it aloud (or to ElevenLabs, for the George voice). The places in the story are made up. Your real location is not included. These requests go through our server, which adds the service keys and passes them on; it does not keep the story text.</p>
   </div>
-  <p>We don't keep any of this. The services above handle the request and send the answer back. Their own privacy policies apply to how they process it: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://www.anthropic.com/legal/privacy">Anthropic</a>, <a href="https://policies.google.com/privacy">Google</a>.</p>
+  <p>The services above handle the request and send the answer back. Their own privacy policies apply to how they process it: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://www.anthropic.com/legal/privacy">Anthropic</a>, <a href="https://policies.google.com/privacy">Google</a>, <a href="https://elevenlabs.io/privacy-policy">ElevenLabs</a>.</p>
+
+  <h2>What we log</h2>
+  <p>To know how many people play and what the game costs to run, the app keeps a small usage log on our server (Supabase, in the EU). Each entry has:</p>
+  <ul>
+    <li><strong>An install ID</strong>: a random number the app makes the first time it opens. It is gone when you uninstall.</li>
+    <li><strong>A device ID</strong>: Android's ID for this app on this phone (ANDROID_ID), so a reinstall can be told apart from a new phone. It is not your phone's serial number or IMEI, and it is different in every app.</li>
+    <li><strong>A user ID</strong>: a random account the app creates for you, without a name or email unless you sign in with Google.</li>
+    <li><strong>What happened and when</strong>: the app was opened, a run was started or finished (with its distance and duration), or you signed in with Google.</li>
+    <li><strong>What each story or voice request cost</strong>: the number of words or characters it used, and the price. Not the text itself.</li>
+  </ul>
+  <p>Your GPS position, your routes and your character are not in this log. It is used only to count players and costs, and is not shared with anyone.</p>
+
+  <h2>Signing in with Google (optional)</h2>
+  <p>You can sign in with Google in Settings, so you keep one account across phones. We then receive your name, email address and profile picture from Google, and nothing else. Signing in is never required to play.</p>
 
   <h2>What we don't do</h2>
   <ul>
-    <li>No analytics, no tracking and no advertising ID.</li>
+    <li>No third-party analytics, no tracking across apps and no advertising ID.</li>
     <li>No ads.</li>
     <li>No selling or sharing of your data with anyone.</li>
     <li>No location tracking in the background. GPS is only used while a run is on the screen.</li>
   </ul>
 
   <h2>Purchases</h2>
-  <p>RuneRun Plus is bought through Google Play. Google handles the payment. We only learn whether your subscription is active, not your payment details.</p>
+  <p>RuneRun Plus is bought through Google Play. Google handles the payment. Google tells <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, the service that checks subscriptions for us, that a purchase was made; RevenueCat knows it only by your random user ID and tells the app and our server whether Plus is active. Neither we nor RevenueCat ever see your payment details. We keep on our server whether your account has Plus (since when, until when) and how many runs it has used this month, so both carry over to a new phone or a reinstall. Deleting your account deletes this too.</p>
 
   <h2>Permissions</h2>
   <ul>
     <li><strong>Location</strong>, to place runes and measure your run.</li>
-    <li><strong>Internet</strong>, for the map, the story and the narration.</li>
+    <li><strong>Internet</strong>, for the map, the story, the narration and the usage log.</li>
     <li><strong>Vibration</strong>, for haptic feedback. You can turn it off in Settings.</li>
   </ul>
 
-  <h2>Deleting your data</h2>
-  <p>Everything RuneRun keeps is on your phone. Uninstalling the app, or clearing its storage in Android settings, deletes all of it. There is nothing on our side to delete.</p>
+  <h2 id="delete">Deleting your data</h2>
+  <p>Your character, runs and settings are on your phone: uninstalling the app, or clearing its storage in Android settings, deletes them.</p>
+  <p>To delete what is on our server, sign in and use <strong>Settings → Account → Delete account</strong>. That removes your account and everything logged under it, on every phone. You can also email us at the address below and we will delete it for you.</p>
 
   <h2>Children</h2>
   <p>RuneRun is made for players aged 16 and over.</p>
