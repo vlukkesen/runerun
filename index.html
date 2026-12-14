@@ -436,7 +436,11 @@ section + section { border-top:1px solid var(--line-q); }
 .quote .who { margin-top:18px; font-family:var(--mono); font-size:.66rem; letter-spacing:.16em; color:var(--muted); }
 
 /* pricing */
-.plans { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:880px; }
+.plans { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.cur { display:inline-flex; border:1px solid var(--line); border-radius:12px; padding:3px; margin:0 0 18px; }
+.cur button { font-family:var(--app); font-size:12px; font-weight:800; letter-spacing:.6px; color:var(--muted); background:none; border:0; border-radius:9px; padding:7px 14px; cursor:pointer; }
+.cur button.on { background:var(--brass); color:#1a1008; }
+.planNote { margin:16px 0 0; font-size:.9rem; color:var(--faint); }
 @media (max-width:760px) { .plans { grid-template-columns:1fr; } }
 .plan { background:var(--surf-low); border:1px solid var(--line-q); border-radius:18px; padding:30px; transition:transform .25s, box-shadow .25s; }
 .plan:hover { transform:translateY(-4px); box-shadow:0 20px 50px rgba(0,0,0,.35); }
@@ -784,7 +788,7 @@ footer .brand svg { width:22px; height:22px; }
           <li class="rv d1"><span class="ck mci">&#xf012c;</span><div><b>Big buttons, and a buzz</b><p>The phone buzzes when the charge is full. The two sides and the four choices are large tiles, easy to hit while you are moving.</p></div></li>
           <li class="rv d1"><span class="ck mci">&#xf012c;</span><div><b>Pause and stop, always</b><p>Time, distance, pace, pause and end sit at the bottom of the screen during scenes and fights.</p></div></li>
           <li class="rv d2"><span class="ck mci">&#xf012c;</span><div><b>A proper run log</b><p>Every run is saved with its route, kilometre splits, pace and every scene you played.</p></div></li>
-          <li class="rv d2"><span class="ck mci">&#xf012c;</span><div><b>Kilometres or miles</b><p>Pick your unit, choose one of four narrator voices, and turn the music and haptics on or off.</p></div></li>
+          <li class="rv d2"><span class="ck mci">&#xf012c;</span><div><b>Kilometres or miles</b><p>Pick your unit, choose your narrator, and turn the music and haptics on or off.</p></div></li>
         </ul>
       </div>
       <div class="quote rv d1" id="quote">
@@ -801,30 +805,35 @@ footer .brand svg { width:22px; height:22px; }
   <div class="wrap">
     <div class="secHead rv"><span class="num">06</span><span class="lbl">Pricing</span></div>
     <div class="sh">
-      <h2 class="rv">Four runs a month, free.</h2>
-      <p class="lede rv d1">The only thing that is limited is the number of runs. Your character, the shops, the map and your history are open to everyone.</p>
+      <h2 class="rv">Start free. Go Plus when you run more.</h2>
+      <p class="lede rv d1">Every place, shop and story is open to everyone. Free gives you four runs a month, read by your phone's own voice. Plus takes the limit away and brings the HD narrator.</p>
+    </div>
+    <div class="cur rv d1" role="group" aria-label="Currency">
+      <button type="button" data-c="eur">€ EUR</button><button type="button" data-c="usd">$ USD</button>
     </div>
     <div class="plans">
       <div class="plan rv">
         <h3>Free</h3>
-        <div class="big">$0</div><div class="subP">4 runs every month</div>
+        <div class="big"><span data-p="0">€0</span></div><div class="subP">4 runs every month</div>
         <div class="runsLeft" id="pips"><i></i><i></i><i></i><i></i></div>
         <ul>
-          <li><span class="mci">&#xf0352;</span>4 runs every month</li>
-          <li><span class="mci">&#xf0110;</span>All places, shops and characters</li>
-          <li><span class="mci">&#xf02cb;</span>Full narration and run history</li>
+          <li><span class="mci">&#xf0352;</span>4 runs a month, back on the 1st</li>
+          <li><span class="mci">&#xf0110;</span>Every place, shop and story</li>
+          <li><span class="mci">&#xf011c;</span>Read by your phone's own voice</li>
         </ul>
       </div>
       <div class="plan plus rv d1">
         <h3>RuneRun Plus <span class="tagP">UNLIMITED</span></h3>
-        <div class="big">$7.99 <small>per month</small></div><div class="subP">or $47.99 a year, half the price</div>
+        <div class="big"><span data-p="7.99">€7.99</span> <small>a month</small></div><div class="subP">or <span data-p="47.99">€47.99</span> a year · 50% off</div>
         <ul>
           <li><span class="mci">&#xf070e;</span>Unlimited runs</li>
+          <li><span class="mci">&#xf02cb;</span>The HD narrator: Adrian or Alice</li>
           <li><span class="mci">&#xf0538;</span>Everything in Free</li>
-          <li><span class="mci">&#xf012c;</span>Cancel any time</li>
+          <li><span class="mci">&#xf012c;</span>Cancel any time in Google Play</li>
         </ul>
       </div>
     </div>
+    <p class="planNote rv">Bought through Google Play, which shows the price in your own currency.</p>
   </div>
 </section>
 
@@ -1386,6 +1395,20 @@ once($('quote'), () => {
     if (n >= full.length) { clearInterval(t); setTimeout(() => { qText.textContent = full; bs.forEach(b => b.style.animationPlayState = 'paused'); }, 900); }
   }, 32);
 }, .5);
+
+/* ---------- pricing: € or $ (Europe sees euros first) ---------- */
+{
+  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+  let cur = /^Europe\//.test(tz) ? 'eur' : 'usd';
+  const fmt = (v) => (cur === 'eur' ? '€' : '$') + v;
+  const setCur = (c) => {
+    cur = c;
+    document.querySelectorAll('[data-p]').forEach(el => el.textContent = fmt(el.dataset.p));
+    document.querySelectorAll('.cur button').forEach(b => b.classList.toggle('on', b.dataset.c === c));
+  };
+  document.querySelectorAll('.cur button').forEach(b => b.addEventListener('click', () => setCur(b.dataset.c)));
+  setCur(cur);
+}
 
 /* ---------- pricing: the four free runs fill in ---------- */
 const pips = [...$('pips').children];
