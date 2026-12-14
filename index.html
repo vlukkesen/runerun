@@ -470,6 +470,27 @@ details p { padding:0 0 22px; margin:0; color:var(--muted); }
 .end h2 { font-size:clamp(2rem,5vw,3.2rem); color:var(--brass); }
 .end p { margin:0 auto 30px; color:var(--muted); }
 .bigMark { width:120px; height:120px; margin:0 auto 30px; display:block; }
+/* the waitlist form */
+.join { max-width:540px; scroll-margin-top:110px; }
+.joinT { font-family:var(--app); font-size:13px; font-weight:700; letter-spacing:.4px; color:var(--parch); margin-bottom:10px; }
+.wl { display:flex; gap:10px; }
+.wl input { flex:1; min-width:0; font-family:var(--app); font-size:16px; color:var(--parch);
+  background:var(--surf-low); border:2px solid var(--line); border-radius:14px; padding:14px 16px; outline:none;
+  transition:border-color .18s ease; }
+.wl input::placeholder { color:var(--faint); }
+.wl input:focus { border-color:var(--brass); }
+.wl.bad input { border-color:var(--red); }
+.wl .btn[disabled] { opacity:.6; cursor:wait; transform:none; }
+.wlHide { position:absolute !important; left:-9999px; width:1px; height:1px; overflow:hidden; }
+.wlMsg:empty { display:none; }
+.wlMsg { margin:10px 0 0; font-family:var(--app); font-weight:700; color:var(--green); }
+.wlMsg.err { color:var(--red); }
+.wlNote { margin:10px 0 0; font-size:.85rem; color:var(--faint); }
+.wlNote a { color:var(--muted); }
+.wl.done { display:none; }
+.wlMsg b { color:var(--parch); font-weight:700; }
+.wlAgain { color:var(--muted); font-weight:400; }
+@media (max-width:640px) { .wl { flex-direction:column; } .wl .btn { justify-content:center; } }
 footer { border-top:1px solid var(--line-q); padding:26px 0 40px; font-family:var(--mono); font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); }
 footer .wrap { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
 footer .brand { font-size:.9rem; }
@@ -513,7 +534,7 @@ footer .brand svg { width:22px; height:22px; }
     <div class="navLinks">
       <a href="#how">How it works</a><a href="#game">The game</a><a href="#world">The world</a><a href="#activities">Activities</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a>
     </div>
-    <a class="btn sm" href="#get"><span class="mci">&#xf0032;</span>Get the app</a>
+    <a class="btn sm" href="#join"><span class="mci">&#xf009e;</span>Join the waitlist</a>
   </div>
 </nav>
 
@@ -523,9 +544,17 @@ footer .brand svg { width:22px; height:22px; }
       <div class="eyebrow rv">A running game for your earbuds</div>
       <h1 class="rv d1">Every 400 metres,<br><em>two things wait.</em></h1>
       <p class="lede rv d2">RuneRun is a fantasy adventure you play while you run. Running fills the charge. When it is full, the phone buzzes and a narrator tells you <strong>what waits on your left and on your right</strong>. Pick one, and the scene plays in your earbuds. Tap one of four choices, and the story answers.</p>
-      <div class="ctaRow rv d3">
-        <a class="btn" href="#get"><span class="mci">&#xf02bc;</span>Coming to Google Play</a>
-        <a class="btn ghost" href="#how">See how it works</a>
+      <div class="join rv d3" id="join">
+        <div class="joinT">Coming to Google Play. Leave your email and we'll tell you the day it's out.</div>
+        <form class="wl" id="wl" novalidate>
+          <label class="wlHide" for="wlSite">Leave this empty</label>
+          <input class="wlHide" id="wlSite" name="website" tabindex="-1" autocomplete="off">
+          <label class="wlHide" for="wlEmail">Email</label>
+          <input id="wlEmail" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254">
+          <button class="btn" type="submit"><span class="mci">&#xf009e;</span>Join the waitlist</button>
+        </form>
+        <p class="wlMsg" id="wlMsg" role="status" aria-live="polite"></p>
+        <p class="wlNote">One email when RuneRun launches, nothing else. <a href="privacy.html#waitlist">Privacy</a></p>
       </div>
     </div>
 
@@ -808,7 +837,7 @@ footer .brand svg { width:22px; height:22px; }
     <svg class="bigMark rv" aria-hidden="true"><use href="#mark"/></svg>
     <h2 class="rv">Your next run is an adventure.</h2>
     <p class="lede rv d1">RuneRun is coming to Google Play. Your first four runs every month are free. Earbuds recommended.</p>
-    <a class="btn rv d2" href="#top"><span class="mci">&#xf02bc;</span>Coming to Google Play</a>
+    <a class="btn rv d2" href="#join"><span class="mci">&#xf009e;</span>Join the waitlist</a>
   </div>
 </div>
 
@@ -822,6 +851,44 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const g = cp => String.fromCodePoint(cp);
 const $ = id => document.getElementById(id);
 const once = (el, fn, threshold = .4) => new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); fn(); } }, { threshold }).observe(el);
+
+/* ---------- the waitlist (Supabase prod, `waitlist` Edge Function) ---------- */
+{
+  const form = $('wl'), msg = $('wlMsg'), email = $('wlEmail'), btn = form.querySelector('button');
+  const URL_WL = 'https://orsgixczbruiqeajseqh.supabase.co/functions/v1/waitlist';
+  const say = (t, err) => { msg.textContent = t; msg.classList.toggle('err', !!err); };
+  // Remember on this browser that it joined, so a second visit shows that instead of the form.
+  const KEY = 'runerun_waitlist';
+  const mem = { get: () => { try { return localStorage.getItem(KEY); } catch { return null; } },
+                set: (v) => { try { localStorage.setItem(KEY, v); } catch {} },
+                clear: () => { try { localStorage.removeItem(KEY); } catch {} } };
+  const joined = (addr) => {
+    form.classList.add('done');
+    msg.classList.remove('err');
+    msg.textContent = 'You’re on the list as ';
+    const b = document.createElement('b'); b.textContent = addr;
+    const again = document.createElement('a'); again.href = '#join'; again.className = 'wlAgain'; again.textContent = 'Use another email';
+    again.onclick = (e) => { e.preventDefault(); mem.clear(); form.classList.remove('done'); say(''); email.value = ''; email.focus(); };
+    msg.append(b, '. We’ll email you the day RuneRun is out. ', again);
+  };
+  if (mem.get()) joined(mem.get());
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { form.classList.add('bad'); say('That email address doesn’t look right.', true); email.focus(); return; }
+    form.classList.remove('bad'); btn.disabled = true; say('');
+    try {
+      const r = await fetch(URL_WL, { method:'POST', headers:{ 'Content-Type':'application/json' },
+        body: JSON.stringify({ email: v, source: 'site', website: $('wlSite').value }) });
+      if (!r.ok) throw new Error(r.status);
+      mem.set(v.toLowerCase());
+      joined(v.toLowerCase());
+    } catch {
+      say('That didn’t go through. Try again in a moment.', true);
+    } finally { btn.disabled = false; }
+  });
+  email.addEventListener('input', () => form.classList.remove('bad'));
+}
 
 /* ---------- nav + reveal + counters ---------- */
 const nav = $('nav');
