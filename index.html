@@ -483,13 +483,20 @@ details p { padding:0 0 22px; margin:0; color:var(--muted); }
 .wl .btn[disabled] { opacity:.6; cursor:wait; transform:none; }
 .wlHide { position:absolute !important; left:-9999px; width:1px; height:1px; overflow:hidden; }
 .wlMsg:empty { display:none; }
-.wlMsg { margin:10px 0 0; font-family:var(--app); font-weight:700; color:var(--green); }
+.wlMsg { margin:10px 0 0; font-family:var(--app); font-weight:700; color:var(--red); }
 .wlMsg.err { color:var(--red); }
 .wlNote { margin:10px 0 0; font-size:.85rem; color:var(--faint); }
 .wlNote a { color:var(--muted); }
 .wl.done { display:none; }
-.wlMsg b { color:var(--parch); font-weight:700; }
-.wlAgain { color:var(--muted); font-weight:400; }
+.wlDone { display:flex; gap:14px; align-items:flex-start; background:var(--surf-low); border:1.5px solid var(--line); border-radius:16px; padding:16px 18px; }
+.wlDone[hidden] { display:none; }
+.wlTick { width:34px; height:34px; border-radius:17px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+  background:var(--brass); color:#1a1008; font-size:20px; }
+.wlDone b { display:block; color:var(--parch); font-family:var(--app); font-size:16px; font-weight:800; margin-top:5px; }
+.wlDone p { margin:4px 0 8px; color:var(--muted); font-size:.98rem; line-height:1.5; }
+.wlDone p span { color:var(--parch); }
+.wlDone a { color:var(--muted); font-family:var(--app); font-size:13px; }
+.wlDone a:hover { color:var(--brass); }
 @media (max-width:640px) { .wl { flex-direction:column; } .wl .btn { justify-content:center; } }
 footer { border-top:1px solid var(--line-q); padding:26px 0 40px; font-family:var(--mono); font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); }
 footer .wrap { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
@@ -545,7 +552,7 @@ footer .brand svg { width:22px; height:22px; }
       <h1 class="rv d1">Every 400 metres,<br><em>two things wait.</em></h1>
       <p class="lede rv d2">RuneRun is a fantasy adventure you play while you run. Running fills the charge. When it is full, the phone buzzes and a narrator tells you <strong>what waits on your left and on your right</strong>. Pick one, and the scene plays in your earbuds. Tap one of four choices, and the story answers.</p>
       <div class="join rv d3" id="join">
-        <div class="joinT">Coming to Google Play. Leave your email and we'll tell you the day it's out.</div>
+        <div class="joinT" id="wlHead">Coming to Google Play. Leave your email and we'll tell you the day it's out.</div>
         <form class="wl" id="wl" novalidate>
           <label class="wlHide" for="wlSite">Leave this empty</label>
           <input class="wlHide" id="wlSite" name="website" tabindex="-1" autocomplete="off">
@@ -554,7 +561,13 @@ footer .brand svg { width:22px; height:22px; }
           <button class="btn" type="submit"><span class="mci">&#xf009e;</span>Join the waitlist</button>
         </form>
         <p class="wlMsg" id="wlMsg" role="status" aria-live="polite"></p>
-        <p class="wlNote">One email when RuneRun launches, nothing else. <a href="privacy.html#waitlist">Privacy</a></p>
+        <div class="wlDone" id="wlDone" hidden>
+          <span class="wlTick mci">&#xf012c;</span>
+          <div><b>You're on the list</b>
+            <p>We'll send one email to <span id="wlAddr"></span> the day RuneRun is on Google Play.</p>
+            <a href="#join" id="wlAgain">Not you? Use another email</a></div>
+        </div>
+        <p class="wlNote" id="wlNote">One email when RuneRun launches, nothing else. <a href="privacy.html#waitlist">Privacy</a></p>
       </div>
     </div>
 
@@ -865,12 +878,13 @@ const once = (el, fn, threshold = .4) => new IntersectionObserver((es, o) => { i
   const joined = (addr) => {
     form.classList.add('done');
     msg.classList.remove('err');
-    msg.textContent = 'You’re on the list as ';
-    const b = document.createElement('b'); b.textContent = addr;
-    const again = document.createElement('a'); again.href = '#join'; again.className = 'wlAgain'; again.textContent = 'Use another email';
-    again.onclick = (e) => { e.preventDefault(); mem.clear(); form.classList.remove('done'); say(''); email.value = ''; email.focus(); };
-    msg.append(b, '. We’ll email you the day RuneRun is out. ', again);
+    say('');
+    $('wlAddr').textContent = addr;
+    $('wlDone').hidden = false;
+    $('wlNote').hidden = true;
+    $('wlHead').hidden = true;
   };
+  $('wlAgain').onclick = (e) => { e.preventDefault(); mem.clear(); $('wlDone').hidden = true; $('wlNote').hidden = false; $('wlHead').hidden = false; form.classList.remove('done'); email.value = ''; email.focus(); };
   if (mem.get()) joined(mem.get());
   form.addEventListener('submit', async e => {
     e.preventDefault();
