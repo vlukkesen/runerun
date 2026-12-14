@@ -435,6 +435,69 @@ section + section { border-top:1px solid var(--line-q); }
 @keyframes blink { 50% { opacity:0; } }
 .quote .who { margin-top:18px; font-family:var(--mono); font-size:.66rem; letter-spacing:.16em; color:var(--muted); }
 
+
+/* character: the app's Character tab and Abilities page */
+.chBody { padding:12px; display:flex; flex-direction:column; gap:10px; }
+.chHero { position:relative; height:182px; margin:-12px -12px 0; overflow:hidden; background:#0c0806; flex-shrink:0; }
+.chHero .chPic, .chHero .chScrim { position:absolute; inset:0; width:100%; height:100%; }
+.chPlace { position:absolute; top:9px; left:10px; display:flex; align-items:center; gap:3px; background:rgba(26,16,8,.62); border:1px solid rgba(196,160,74,.35);
+  border-radius:8px; padding:2px 6px 2px 4px; color:#E8DCC8; font-size:8px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; }
+.chPlace .mci { color:#C4A04A; font-size:9px; }
+.chRing { position:absolute; top:6px; right:8px; width:46px; height:46px; }
+.chRing svg { width:100%; height:100%; display:block; }
+.chRing div { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.chRing b { color:#fff; font-size:14px; font-weight:800; line-height:1; }
+.chRing small { color:#6BD46E; font-size:5.5px; letter-spacing:1px; font-weight:700; }
+.chName { position:absolute; left:12px; right:100px; bottom:9px; text-shadow:0 1px 4px rgba(0,0,0,.8); }
+.chName > b { display:block; color:#C4A04A; font-family:var(--display); font-size:16px; letter-spacing:.8px; line-height:1.2; }
+.chName > span { color:#E8DCC8; font-size:9.5px; }
+.chVit { display:flex; align-items:center; margin-top:6px; white-space:nowrap; }
+.chHp { width:58px; height:5px; border-radius:3px; background:rgba(58,42,26,.95); overflow:hidden; margin-right:6px; display:block; }
+.chHp i { display:block; height:100%; background:#E04A3A; border-radius:3px; }
+.chVit span { color:#E8DCC8; font-size:9px; font-weight:700; }
+.chVit small { color:#a08e75; font-weight:500; font-size:9px; }
+.chGold { width:5px; height:5px; border-radius:3px; background:#FFD700; margin:0 3px 0 9px; display:block; }
+.chVit em { color:#FFD700; font-size:9.5px; font-weight:700; font-style:normal; }
+.chTogo { display:flex; align-items:center; gap:3px; margin-top:4px; color:#E8DCC8; font-size:9px; font-weight:700; white-space:nowrap; }
+.chTogo .mci { color:#6BD46E; font-size:10px; }
+.chTogo em { color:#6BD46E; font-style:normal; }
+.chList { background:#2a1f14; border:1px solid #3a2a1a; border-radius:11px; overflow:hidden; flex-shrink:0; }
+.chRow { display:flex; align-items:center; gap:10px; height:46px; padding:0 10px; border-bottom:1px solid #3a2a1a; }
+.chRow:last-child { border-bottom:0; }
+.chIco { width:29px; height:29px; border-radius:8px; background:#1e150d; border:1px solid #3a2a1a; color:#C4A04A; font-size:16px;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.chRow div { flex:1; min-width:0; }
+.chRow b { display:block; color:#E8DCC8; font-size:11.5px; font-weight:700; }
+.chRow small { display:block; color:#8B7355; font-size:9px; }
+.chRow small.hot { color:#F5A524; font-weight:700; }
+.chRow em { color:#C4A04A; font-size:10px; font-weight:700; font-style:normal; }
+.chPill { min-width:16px; height:16px; border-radius:8px; background:#F5A524; color:#1a1008; font-size:9px; font-weight:800;
+  display:flex; align-items:center; justify-content:center; }
+.chChev { color:#5a4a3a; font-size:15px; }
+.abSocks { display:flex; margin:0 -12px; padding:4px 6px 10px; border-bottom:1px solid #3a2a1a; flex-shrink:0; }
+.abSock { flex:1; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.abRingS { width:56px; height:56px; border-radius:28px; border:2.5px solid; display:flex; align-items:center; justify-content:center; }
+.abRingS .mci { font-size:22px; }
+.abSockK { display:flex; align-items:center; gap:3px; margin-top:6px; font-size:7px; font-weight:900; letter-spacing:1px; }
+.abSockK .mci { font-size:9px; }
+.abSock b { color:#E8DCC8; font-size:10px; font-weight:700; margin-top:1px; line-height:1.25; }
+.abList { display:flex; flex-direction:column; gap:6px; }
+.abK { display:flex; align-items:center; gap:4px; font-size:8.5px; font-weight:800; letter-spacing:1px; margin-top:6px; }
+.abK .mci { font-size:10px; }
+.abK em { margin-left:auto; color:#6d5a45; font-style:normal; }
+.abRow { display:flex; align-items:center; gap:9px; padding:7px 9px; border-radius:9px; border:1px solid #3a2a1a; background:#2a1f14; }
+.abRow.locked { opacity:.5; }
+.abRow > div { flex:1; min-width:0; }
+.abRow b { display:block; color:#E8DCC8; font-size:11px; font-weight:700; }
+.abRow small { display:block; color:#8B7355; font-size:9px; line-height:1.3; }
+.abIco { position:relative; width:29px; height:29px; border-radius:8px; border:1px solid; display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; font-size:15px; }
+.abIco.dim { color:#5a4a3a; border-color:#3a2a1a; background:#1e150d; }
+.abIco i { position:absolute; top:-3px; right:-3px; width:9px; height:9px; border-radius:5px; background:#F5A524; border:2px solid #2a1f14; }
+.abTag { color:#1a1008; font-size:7px; font-weight:900; letter-spacing:.8px; padding:2px 5px; border-radius:5px; }
+.abUse { color:#1a1008; font-size:9px; font-weight:800; padding:5px 9px; border-radius:7px; }
+.abLock { color:#8B7355; font-size:12px; }
+
 /* pricing */
 .plans { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
 .cur { display:inline-flex; border:1px solid var(--line); border-radius:12px; padding:3px; margin:0 0 18px; }
@@ -543,7 +606,7 @@ footer .brand svg { width:22px; height:22px; }
   <div class="wrap">
     <a class="brand" href="#top" aria-label="RuneRun home"><svg aria-hidden="true"><use href="#mark"/></svg><span>RUNE<em>RUN</em></span></a>
     <div class="navLinks">
-      <a href="#how">How it works</a><a href="#game">The game</a><a href="#world">The world</a><a href="#activities">Activities</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a>
+      <a href="#how">How it works</a><a href="#game">The game</a><a href="#character">Character</a><a href="#world">The world</a><a href="#activities">Activities</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a>
     </div>
     <a class="btn sm" href="#join"><span class="mci">&#xf009e;</span>Join the waitlist</a>
   </div>
@@ -690,10 +753,141 @@ footer .brand svg { width:22px; height:22px; }
   </div>
 </section>
 
-<!-- 03 · THE WORLD: one example place, no count -->
+<!-- 03 · YOUR CHARACTER: the app's Character tab and Abilities page -->
+<section id="character">
+  <div class="wrap">
+    <div class="secHead rv"><span class="num">03</span><span class="lbl">Your character</span></div>
+    <div class="sh">
+      <h2 class="rv">One hero, from run to run.</h2>
+      <p class="lede rv d1">Between runs your character waits at camp: level, health and gold, and the gear by the fire. The two rings show your HP and how far it is to the next level. As you level up you learn abilities, and three slots decide which ones come with you on the road.</p>
+    </div>
+    <div class="actPhones">
+      <div class="phone rv"><div class="screen"><div class="appScr">
+        <div class="aHead">
+          <span class="mci aHeadIco">&#xf0009;</span>
+          <div class="aHeadT"><b>Character</b><small>41.6 km run</small></div>
+          <span class="aIconBtn mci">&#xf0493;</span>
+        </div>
+        <div class="aBody chBody">
+          <div class="chHero"><svg class="chPic" aria-hidden="true" viewBox="0 0 412 260" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="wcs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081414"/><stop offset="0.6" stop-color="#1d3a34"/><stop offset="1" stop-color="#3a4a2a"/></linearGradient></defs>
+      <rect width="412" height="260" fill="url(#wcs)"/><g fill="#e8dcc8" opacity="0.45"><circle cx="0" cy="0" r="0.4"/><circle cx="380" cy="3" r="0.8"/><circle cx="24" cy="22" r="0.9"/><circle cx="230" cy="38" r="0.8"/><circle cx="154" cy="20" r="0.5"/><circle cx="187" cy="58" r="0.8"/><circle cx="258" cy="11" r="0.9"/><circle cx="68" cy="49" r="0.8"/><circle cx="136" cy="56" r="0.5"/><circle cx="222" cy="39" r="0.4"/><circle cx="400" cy="46" r="1.2"/><circle cx="338" cy="40" r="0.7"/><circle cx="74" cy="8" r="1.2"/><circle cx="410" cy="30" r="1.0"/></g>
+      <g fill="#14281f"><path d="M-8 196 l16 -54 l16 54 z"/><path d="M20 196 l16 -83 l16 83 z"/><path d="M48 196 l16 -78 l16 78 z"/><path d="M76 196 l16 -73 l16 73 z"/><path d="M104 196 l16 -68 l16 68 z"/><path d="M132 196 l16 -63 l16 63 z"/><path d="M160 196 l16 -58 l16 58 z"/><path d="M188 196 l16 -87 l16 87 z"/><path d="M216 196 l16 -82 l16 82 z"/><path d="M244 196 l16 -77 l16 77 z"/><path d="M272 196 l16 -72 l16 72 z"/><path d="M300 196 l16 -67 l16 67 z"/><path d="M328 196 l16 -62 l16 62 z"/><path d="M356 196 l16 -57 l16 57 z"/><path d="M384 196 l16 -86 l16 86 z"/><path d="M412 196 l16 -81 l16 81 z"/></g>
+      <g fill="#0b1810"><path d="M-26 204 l26 -110 l26 110 z"/><path d="M14 204 l26 -147 l26 147 z"/><path d="M52 204 l26 -134 l26 134 z"/><path d="M310 204 l26 -121 l26 121 z"/><path d="M346 204 l26 -158 l26 158 z"/><path d="M378 204 l26 -145 l26 145 z"/><path d="M92 204 l26 -132 l26 132 z"/></g>
+      <g fill="#c8f07a"><circle cx="0" cy="120" r="1.1" opacity="0.40"/><circle cx="187" cy="133" r="1.1" opacity="0.67"/><circle cx="400" cy="185" r="1.1" opacity="0.72"/><circle cx="182" cy="164" r="1.1" opacity="0.40"/><circle cx="313" cy="133" r="1.1" opacity="0.89"/><circle cx="136" cy="166" r="1.1" opacity="0.80"/><circle cx="406" cy="156" r="1.1" opacity="0.60"/><circle cx="237" cy="129" r="1.1" opacity="0.41"/><circle cx="246" cy="158" r="1.1" opacity="0.49"/><circle cx="328" cy="121" r="1.1" opacity="0.62"/><circle cx="125" cy="149" r="1.1" opacity="0.81"/><circle cx="360" cy="175" r="1.1" opacity="0.64"/><circle cx="70" cy="128" r="1.1" opacity="0.76"/><circle cx="32" cy="131" r="1.1" opacity="0.86"/></g>
+      <path d="M0 196 C 90 188 200 192 412 184 L412 260 L0 260 Z" fill="#14200f"/><path d="M0 222 C 120 214 260 220 412 212 L412 260 L0 260 Z" fill="#0e170a"/><defs><radialGradient id="wcg"><stop offset="0" stop-color="#ffb04a" stop-opacity=".55"/><stop offset=".5" stop-color="#ff7a2a" stop-opacity=".18"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="374" cy="216" rx="150" ry="46" fill="url(#wcg)"/>
+    <circle cx="374" cy="188" r="70" fill="url(#wcg)" opacity=".7"/>
+    <g fill="#120a04" transform="translate(374 214) scale(1.4) translate(-374 -214)"><path d="M354 216 l40 -9 l2 5 l-40 9 z"/><path d="M394 216 l-40 -9 l-2 5 l40 9 z"/></g>
+    <g transform="translate(374 208) scale(1.4)">
+      <path d="M-13 0 C -16 -16 -6 -22 -4 -36 C 4 -24 2 -16 8 -22 C 14 -12 16 -4 13 0 Z" fill="#e2531e"/>
+      <path d="M-8 0 C -10 -10 -2 -14 -1 -24 C 5 -14 3 -10 7 -12 C 10 -6 10 -2 8 0 Z" fill="#ffb04a"/>
+      <path d="M-3 0 C -4 -6 0 -8 1 -13 C 4 -7 4 -3 3 0 Z" fill="#ffe8a0"/>
+    </g>
+    <g fill="#ffcf6a"><circle cx="364.0" cy="170.0" r="0.7" opacity="0.40"/><circle cx="377.4" cy="151.9" r="0.8" opacity="0.67"/><circle cx="379.0" cy="131.1" r="1.3" opacity="0.72"/><circle cx="377.0" cy="152.3" r="1.1" opacity="0.40"/><circle cx="368.3" cy="139.6" r="0.8" opacity="0.89"/><circle cx="374.6" cy="156.8" r="1.1" opacity="0.80"/><circle cx="379.5" cy="130.6" r="1.0" opacity="0.60"/></g>
+    <g transform="translate(300 214) scale(1.45) translate(-296 -214)"><g fill="#ff8a3a" opacity=".7" transform="translate(1.4 0)"><g transform="translate(-30 0)"><rect x="298" y="128" width="4" height="80"/><rect x="284" y="132" width="32" height="3.5" rx="1.5"/>
+    <path d="M286 136 Q 300 132 314 136 L 312 162 Q 300 172 288 162 Z"/><path d="M280 134 q-6 4 -4 12 l8 -4 Z M320 134 q6 4 4 12 l-8 -4 Z"/></g>
+  <path d="M248 214 V202 Q 248 196 256 196 H 330 Q 338 196 338 202 V214 Z"/><ellipse cx="338" cy="205" rx="4" ry="9" fill="#3a2614"/>
+  <g transform="translate(262 196) rotate(-14)"><ellipse rx="15" ry="17"/><ellipse rx="15" ry="17" fill="none" stroke="#3a2614" stroke-width="1.8"/><circle r="3.4" fill="#3a2614"/></g>
+  <path d="M284 196 Q 284 180 296 180 Q 308 180 308 196 Z"/><path d="M282 196 h28 v2.6 h-28 z"/><path d="M287 186 h18 v2.6 h-7.5 v7.4 h-3 v-7.4 h-7.5 z" fill="#3a2614"/>
+  <path d="M330 212 L317 128 L319.4 127.6 L333 211 Z"/><path d="M317.1 129.0 L313.7 122.4 L315.5 111.0 L320.8 121.3 L319.6 128.6 Z"/></g><g fill="#0b0604"><g transform="translate(-30 0)"><rect x="298" y="128" width="4" height="80"/><rect x="284" y="132" width="32" height="3.5" rx="1.5"/>
+    <path d="M286 136 Q 300 132 314 136 L 312 162 Q 300 172 288 162 Z"/><path d="M280 134 q-6 4 -4 12 l8 -4 Z M320 134 q6 4 4 12 l-8 -4 Z"/></g>
+  <path d="M248 214 V202 Q 248 196 256 196 H 330 Q 338 196 338 202 V214 Z"/><ellipse cx="338" cy="205" rx="4" ry="9" fill="#3a2614"/>
+  <g transform="translate(262 196) rotate(-14)"><ellipse rx="15" ry="17"/><ellipse rx="15" ry="17" fill="none" stroke="#3a2614" stroke-width="1.8"/><circle r="3.4" fill="#3a2614"/></g>
+  <path d="M284 196 Q 284 180 296 180 Q 308 180 308 196 Z"/><path d="M282 196 h28 v2.6 h-28 z"/><path d="M287 186 h18 v2.6 h-7.5 v7.4 h-3 v-7.4 h-7.5 z" fill="#3a2614"/>
+  <path d="M330 212 L317 128 L319.4 127.6 L333 211 Z"/><path d="M317.1 129.0 L313.7 122.4 L315.5 111.0 L320.8 121.3 L319.6 128.6 Z"/></g></g></svg><svg class="chScrim" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="csB" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#1a1008" stop-opacity="0"/><stop offset="1" stop-color="#1a1008" stop-opacity=".9"/></linearGradient><linearGradient id="csL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a1008" stop-opacity=".55"/><stop offset=".55" stop-color="#1a1008" stop-opacity="0"/></linearGradient></defs><rect width="100" height="100" fill="url(#csL)"/><rect width="100" height="100" fill="url(#csB)"/></svg>
+          <span class="chPlace"><span class="mci">&#xf034e;</span>Forest Outpost</span>
+          <div class="chRing"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#1a1008" fill-opacity=".85"/>
+            <circle cx="30" cy="30" r="27" fill="none" stroke="#3a1410" stroke-width="4"/><circle cx="30" cy="30" r="27" fill="none" stroke="#E04A3A" stroke-width="4" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="25" transform="rotate(-90 30 30)"/>
+            <circle cx="30" cy="30" r="20" fill="none" stroke="#19341b" stroke-width="4"/><circle cx="30" cy="30" r="20" fill="none" stroke="#4CAF50" stroke-width="4" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="88" transform="rotate(-90 30 30)"/></svg>
+            <div><b>5</b><small>LVL</small></div></div>
+          <div class="chName"><b>Aldric</b><span>Human · Fighter</span>
+            <div class="chVit"><i class="chHp"><i style="width:85%"></i></i><span><small>HP </small>28/33</span><i class="chGold"></i><em>214g</em></div>
+            <div class="chTogo"><span class="mci">&#xf046e;</span>Run <em>13.4 km</em> to <em>Lv 6</em></div></div>
+        </div>
+          <div class="chList">
+            <div class="chRow"><span class="chIco mci">&#xf0780;</span><div><b>Equipment</b><small>What you wear and carry</small></div><em>Gear 12</em><span class="mci chChev">&#xf0142;</span></div>
+            <div class="chRow"><span class="chIco mci">&#xf0e10;</span><div><b>Inventory</b><small>Carried items</small></div><em>14 / 22</em><span class="mci chChev">&#xf0142;</span></div>
+            <div class="chRow"><span class="chIco mci">&#xf0ae2;</span><div><b>Skills</b><small>Your four stats</small></div><span class="mci chChev">&#xf0142;</span></div>
+            <div class="chRow"><span class="chIco mci">&#xf140b;</span><div><b>Abilities</b><small class="hot">New: Catch Your Breath</small></div><span class="chPill">1</span><span class="mci chChev">&#xf0142;</span></div>
+          </div>
+        </div>
+      </div></div></div>
+
+      <div class="actArrow rv d1" aria-hidden="true"><span class="mci">&#xf0142;</span></div>
+
+      <div class="phone rv d1"><div class="screen"><div class="appScr">
+        <div class="aHead">
+          <span class="mci aHeadIco">&#xf004d;</span>
+          <div class="aHeadT"><b>Abilities</b><small>Fighter · Lv 5</small></div>
+          <span class="aIconBtn mci">&#xf0493;</span>
+        </div>
+        <div class="aBody chBody">
+          <div class="chHero"><svg class="chPic" aria-hidden="true" viewBox="0 0 412 260" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="wds" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081414"/><stop offset="0.6" stop-color="#1d3a34"/><stop offset="1" stop-color="#3a4a2a"/></linearGradient></defs>
+      <rect width="412" height="260" fill="url(#wds)"/><g fill="#e8dcc8" opacity="0.45"><circle cx="0" cy="0" r="0.4"/><circle cx="380" cy="3" r="0.8"/><circle cx="24" cy="22" r="0.9"/><circle cx="230" cy="38" r="0.8"/><circle cx="154" cy="20" r="0.5"/><circle cx="187" cy="58" r="0.8"/><circle cx="258" cy="11" r="0.9"/><circle cx="68" cy="49" r="0.8"/><circle cx="136" cy="56" r="0.5"/><circle cx="222" cy="39" r="0.4"/><circle cx="400" cy="46" r="1.2"/><circle cx="338" cy="40" r="0.7"/><circle cx="74" cy="8" r="1.2"/><circle cx="410" cy="30" r="1.0"/></g>
+      <g fill="#14281f"><path d="M-8 196 l16 -54 l16 54 z"/><path d="M20 196 l16 -83 l16 83 z"/><path d="M48 196 l16 -78 l16 78 z"/><path d="M76 196 l16 -73 l16 73 z"/><path d="M104 196 l16 -68 l16 68 z"/><path d="M132 196 l16 -63 l16 63 z"/><path d="M160 196 l16 -58 l16 58 z"/><path d="M188 196 l16 -87 l16 87 z"/><path d="M216 196 l16 -82 l16 82 z"/><path d="M244 196 l16 -77 l16 77 z"/><path d="M272 196 l16 -72 l16 72 z"/><path d="M300 196 l16 -67 l16 67 z"/><path d="M328 196 l16 -62 l16 62 z"/><path d="M356 196 l16 -57 l16 57 z"/><path d="M384 196 l16 -86 l16 86 z"/><path d="M412 196 l16 -81 l16 81 z"/></g>
+      <g fill="#0b1810"><path d="M-26 204 l26 -110 l26 110 z"/><path d="M14 204 l26 -147 l26 147 z"/><path d="M52 204 l26 -134 l26 134 z"/><path d="M310 204 l26 -121 l26 121 z"/><path d="M346 204 l26 -158 l26 158 z"/><path d="M378 204 l26 -145 l26 145 z"/><path d="M92 204 l26 -132 l26 132 z"/></g>
+      <g fill="#c8f07a"><circle cx="0" cy="120" r="1.1" opacity="0.40"/><circle cx="187" cy="133" r="1.1" opacity="0.67"/><circle cx="400" cy="185" r="1.1" opacity="0.72"/><circle cx="182" cy="164" r="1.1" opacity="0.40"/><circle cx="313" cy="133" r="1.1" opacity="0.89"/><circle cx="136" cy="166" r="1.1" opacity="0.80"/><circle cx="406" cy="156" r="1.1" opacity="0.60"/><circle cx="237" cy="129" r="1.1" opacity="0.41"/><circle cx="246" cy="158" r="1.1" opacity="0.49"/><circle cx="328" cy="121" r="1.1" opacity="0.62"/><circle cx="125" cy="149" r="1.1" opacity="0.81"/><circle cx="360" cy="175" r="1.1" opacity="0.64"/><circle cx="70" cy="128" r="1.1" opacity="0.76"/><circle cx="32" cy="131" r="1.1" opacity="0.86"/></g>
+      <path d="M0 196 C 90 188 200 192 412 184 L412 260 L0 260 Z" fill="#14200f"/><path d="M0 222 C 120 214 260 220 412 212 L412 260 L0 260 Z" fill="#0e170a"/><defs><radialGradient id="wdg"><stop offset="0" stop-color="#ffb04a" stop-opacity=".55"/><stop offset=".5" stop-color="#ff7a2a" stop-opacity=".18"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="374" cy="216" rx="150" ry="46" fill="url(#wdg)"/>
+    <circle cx="374" cy="188" r="70" fill="url(#wdg)" opacity=".7"/>
+    <g fill="#120a04" transform="translate(374 214) scale(1.4) translate(-374 -214)"><path d="M354 216 l40 -9 l2 5 l-40 9 z"/><path d="M394 216 l-40 -9 l-2 5 l40 9 z"/></g>
+    <g transform="translate(374 208) scale(1.4)">
+      <path d="M-13 0 C -16 -16 -6 -22 -4 -36 C 4 -24 2 -16 8 -22 C 14 -12 16 -4 13 0 Z" fill="#e2531e"/>
+      <path d="M-8 0 C -10 -10 -2 -14 -1 -24 C 5 -14 3 -10 7 -12 C 10 -6 10 -2 8 0 Z" fill="#ffb04a"/>
+      <path d="M-3 0 C -4 -6 0 -8 1 -13 C 4 -7 4 -3 3 0 Z" fill="#ffe8a0"/>
+    </g>
+    <g fill="#ffcf6a"><circle cx="364.0" cy="170.0" r="0.7" opacity="0.40"/><circle cx="377.4" cy="151.9" r="0.8" opacity="0.67"/><circle cx="379.0" cy="131.1" r="1.3" opacity="0.72"/><circle cx="377.0" cy="152.3" r="1.1" opacity="0.40"/><circle cx="368.3" cy="139.6" r="0.8" opacity="0.89"/><circle cx="374.6" cy="156.8" r="1.1" opacity="0.80"/><circle cx="379.5" cy="130.6" r="1.0" opacity="0.60"/></g>
+    <g transform="translate(300 214) scale(1.45) translate(-296 -214)"><g fill="#ff8a3a" opacity=".7" transform="translate(1.4 0)"><g transform="translate(-30 0)"><rect x="298" y="128" width="4" height="80"/><rect x="284" y="132" width="32" height="3.5" rx="1.5"/>
+    <path d="M286 136 Q 300 132 314 136 L 312 162 Q 300 172 288 162 Z"/><path d="M280 134 q-6 4 -4 12 l8 -4 Z M320 134 q6 4 4 12 l-8 -4 Z"/></g>
+  <path d="M248 214 V202 Q 248 196 256 196 H 330 Q 338 196 338 202 V214 Z"/><ellipse cx="338" cy="205" rx="4" ry="9" fill="#3a2614"/>
+  <g transform="translate(262 196) rotate(-14)"><ellipse rx="15" ry="17"/><ellipse rx="15" ry="17" fill="none" stroke="#3a2614" stroke-width="1.8"/><circle r="3.4" fill="#3a2614"/></g>
+  <path d="M284 196 Q 284 180 296 180 Q 308 180 308 196 Z"/><path d="M282 196 h28 v2.6 h-28 z"/><path d="M287 186 h18 v2.6 h-7.5 v7.4 h-3 v-7.4 h-7.5 z" fill="#3a2614"/>
+  <path d="M330 212 L317 128 L319.4 127.6 L333 211 Z"/><path d="M317.1 129.0 L313.7 122.4 L315.5 111.0 L320.8 121.3 L319.6 128.6 Z"/></g><g fill="#0b0604"><g transform="translate(-30 0)"><rect x="298" y="128" width="4" height="80"/><rect x="284" y="132" width="32" height="3.5" rx="1.5"/>
+    <path d="M286 136 Q 300 132 314 136 L 312 162 Q 300 172 288 162 Z"/><path d="M280 134 q-6 4 -4 12 l8 -4 Z M320 134 q6 4 4 12 l-8 -4 Z"/></g>
+  <path d="M248 214 V202 Q 248 196 256 196 H 330 Q 338 196 338 202 V214 Z"/><ellipse cx="338" cy="205" rx="4" ry="9" fill="#3a2614"/>
+  <g transform="translate(262 196) rotate(-14)"><ellipse rx="15" ry="17"/><ellipse rx="15" ry="17" fill="none" stroke="#3a2614" stroke-width="1.8"/><circle r="3.4" fill="#3a2614"/></g>
+  <path d="M284 196 Q 284 180 296 180 Q 308 180 308 196 Z"/><path d="M282 196 h28 v2.6 h-28 z"/><path d="M287 186 h18 v2.6 h-7.5 v7.4 h-3 v-7.4 h-7.5 z" fill="#3a2614"/>
+  <path d="M330 212 L317 128 L319.4 127.6 L333 211 Z"/><path d="M317.1 129.0 L313.7 122.4 L315.5 111.0 L320.8 121.3 L319.6 128.6 Z"/></g></g></svg><svg class="chScrim" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="csB" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#1a1008" stop-opacity="0"/><stop offset="1" stop-color="#1a1008" stop-opacity=".9"/></linearGradient><linearGradient id="csL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a1008" stop-opacity=".55"/><stop offset=".55" stop-color="#1a1008" stop-opacity="0"/></linearGradient></defs><rect width="100" height="100" fill="url(#csL)"/><rect width="100" height="100" fill="url(#csB)"/></svg>
+          
+          <div class="chRing"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#1a1008" fill-opacity=".85"/>
+            <circle cx="30" cy="30" r="27" fill="none" stroke="#3a1410" stroke-width="4"/><circle cx="30" cy="30" r="27" fill="none" stroke="#E04A3A" stroke-width="4" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="25" transform="rotate(-90 30 30)"/>
+            <circle cx="30" cy="30" r="20" fill="none" stroke="#19341b" stroke-width="4"/><circle cx="30" cy="30" r="20" fill="none" stroke="#4CAF50" stroke-width="4" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="88" transform="rotate(-90 30 30)"/></svg>
+            <div><b>5</b><small>LVL</small></div></div>
+          <div class="chName"><b>Aldric</b><span>Human · Fighter</span>
+            <div class="chVit"><i class="chHp"><i style="width:85%"></i></i><span><small>HP </small>28/33</span><i class="chGold"></i><em>214g</em></div>
+            <div class="chTogo"><span class="mci">&#xf046e;</span>Run <em>13.4 km</em> to <em>Lv 6</em></div></div>
+        </div>
+          <div class="abSocks">
+            <div class="abSock"><span class="abRingS" style="border-color:#7FB8E8;background:#7FB8E81F;box-shadow:0 0 10px #7FB8E880"><span class="mci" style="color:#7FB8E8">&#xf0c69;</span></span><span class="abSockK" style="color:#7FB8E8">SCENE<span class="mci">&#xf02fd;</span></span><b>Intimidate</b></div>
+            <div class="abSock"><span class="abRingS" style="border-color:#F0B44A;background:#F0B44A1F;box-shadow:0 0 10px #F0B44A80"><span class="mci" style="color:#F0B44A">&#xf1431;</span></span><span class="abSockK" style="color:#F0B44A">RUN<span class="mci">&#xf02fd;</span></span><b>Catch Your Breath</b></div>
+            <div class="abSock"><span class="abRingS" style="border-color:#B68CE0;background:#B68CE01F;box-shadow:0 0 10px #B68CE080"><span class="mci" style="color:#B68CE0">&#xf0d7f;</span></span><span class="abSockK" style="color:#B68CE0">ALWAYS ON<span class="mci">&#xf02fd;</span></span><b>Forced March</b></div>
+          </div>
+          <div class="abList">
+          <div class="abK" style="color:#7FB8E8"><span class="mci">&#xf0741;</span>SCENE BUTTON<span class="mci">&#xf02fd;</span><em>1 of 3</em></div>
+          <div class="abRow" style="border-color:#7FB8E88C"><span class="abIco" style="color:#7FB8E8;border-color:#7FB8E873;background:#7FB8E81F"><span class="mci">&#xf0c69;</span></span><div><b>Intimidate</b><small>Frighten someone into backing down.</small></div><span class="abTag" style="background:#7FB8E8">IN SLOT</span></div>
+          <div class="abRow locked"><span class="abIco dim"><span class="mci">&#xf00e6;</span></span><div><b>Provoke</b><small>Unlocks at Lv 6</small></div><span class="mci abLock">&#xf033e;</span></div>
+          <div class="abRow locked"><span class="abIco dim"><span class="mci">&#xf057e;</span></span><div><b>Battle Cry</b><small>Unlocks at Lv 9</small></div><span class="mci abLock">&#xf033e;</span></div>
+          <div class="abK" style="color:#F0B44A"><span class="mci">&#xf046e;</span>RUN ACTION<span class="mci">&#xf02fd;</span><em>2 of 4</em></div>
+          <div class="abRow" style="border-color:#F0B44A8C"><span class="abIco" style="color:#F0B44A;border-color:#F0B44A73;background:#F0B44A1F"><span class="mci">&#xf1431;</span><i></i></span><div><b>Catch Your Breath</b><small>Heal 25% of your HP, right now, mid-run.</small></div><span class="abTag" style="background:#F0B44A">IN SLOT</span></div>
+          <div class="abRow"><span class="abIco" style="color:#F0B44A;border-color:#F0B44A73;background:#F0B44A1F"><span class="mci">&#xf046e;</span></span><div><b>Sprint</b><small>The charge fills 100 m at once.</small></div><span class="abUse" style="background:#F0B44A">Use</span></div>
+          <div class="abRow locked"><span class="abIco dim"><span class="mci">&#xf18cb;</span></span><div><b>Whistle for the Pedlar</b><small>Unlocks at Lv 8</small></div><span class="mci abLock">&#xf033e;</span></div>
+          <div class="abRow locked"><span class="abIco dim"><span class="mci">&#xf0726;</span></span><div><b>Treasure Sense</b><small>Unlocks at Lv 10</small></div><span class="mci abLock">&#xf033e;</span></div>
+          <div class="abK" style="color:#B68CE0"><span class="mci">&#xf006a;</span>ALWAYS ON<span class="mci">&#xf02fd;</span><em>1 of 3</em></div>
+          <div class="abRow" style="border-color:#B68CE08C"><span class="abIco" style="color:#B68CE0;border-color:#B68CE073;background:#B68CE01F"><span class="mci">&#xf0d7f;</span></span><div><b>Forced March</b><small>The first scene of every run charges in half the distance.</small></div><span class="abTag" style="background:#B68CE0">IN SLOT</span></div>
+          <div class="abRow locked"><span class="abIco dim"><span class="mci">&#xf0ada;</span></span><div><b>Tough as Old Boots</b><small>Unlocks at Lv 7</small></div><span class="mci abLock">&#xf033e;</span></div>
+          <div class="abRow locked"><span class="abIco dim"><span class="mci">&#xf0ecc;</span></span><div><b>Last Stand</b><small>Unlocks at Lv 10</small></div><span class="mci abLock">&#xf033e;</span></div>
+          </div>
+        </div>
+      </div></div></div>
+    </div>
+    <p class="note rv" style="text-align:center;margin-left:auto;margin-right:auto">The app's own Character tab and Abilities page. Scroll the one on the right.</p>
+  </div>
+</section>
+
+<!-- 04 · THE WORLD: one example place, no count -->
 <section id="world">
   <div class="wrap">
-    <div class="secHead rv"><span class="num">03</span><span class="lbl">The world</span></div>
+    <div class="secHead rv"><span class="num">04</span><span class="lbl">The world</span></div>
     <div class="two">
       <div>
         <div class="eyebrow rv">One place on the map</div>
@@ -737,10 +931,10 @@ footer .brand svg { width:22px; height:22px; }
   </div>
 </section>
 
-<!-- 04 · ACTIVITIES: the app's own two screens, the list and a run opened from it -->
+<!-- 05 · ACTIVITIES: the app's own two screens, the list and a run opened from it -->
 <section id="activities">
   <div class="wrap">
-    <div class="secHead rv"><span class="num">04</span><span class="lbl">Activities</span></div>
+    <div class="secHead rv"><span class="num">05</span><span class="lbl">Activities</span></div>
     <div class="sh">
       <h2 class="rv">Every run, kept.</h2>
       <p class="lede rv d1">Each run is saved with its route, its splits and every rune you found on it. This is the app's own Activities screen. Tap a run on the left and it opens on the right, the way it does on your phone.</p>
@@ -776,10 +970,10 @@ footer .brand svg { width:22px; height:22px; }
   </div>
 </section>
 
-<!-- 05 · MADE FOR RUNNING -->
+<!-- 06 · MADE FOR RUNNING -->
 <section id="running">
   <div class="wrap">
-    <div class="secHead rv"><span class="num">05</span><span class="lbl">Made for running</span></div>
+    <div class="secHead rv"><span class="num">06</span><span class="lbl">Made for running</span></div>
     <div class="two" style="align-items:start">
       <div>
         <h2 class="rv" style="margin-bottom:32px">Built to be used without looking.</h2>
@@ -803,7 +997,7 @@ footer .brand svg { width:22px; height:22px; }
 <!-- 06 · PRICING -->
 <section id="pricing">
   <div class="wrap">
-    <div class="secHead rv"><span class="num">06</span><span class="lbl">Pricing</span></div>
+    <div class="secHead rv"><span class="num">07</span><span class="lbl">Pricing</span></div>
     <div class="sh">
       <h2 class="rv">Start free. Go Plus when you run more.</h2>
       <p class="lede rv d1">Every place, shop and story is open to everyone. Free gives you four runs a month, read by your phone's own voice. Plus takes the limit away and brings the HD narrator.</p>
@@ -840,7 +1034,7 @@ footer .brand svg { width:22px; height:22px; }
 <!-- 07 · QUESTIONS -->
 <section id="faq">
   <div class="wrap">
-    <div class="secHead rv"><span class="num">07</span><span class="lbl">Questions</span></div>
+    <div class="secHead rv"><span class="num">08</span><span class="lbl">Questions</span></div>
     <div class="sh"><h2 class="rv">Common questions.</h2></div>
     <div class="faq">
       <details class="rv" open><summary>Do I have to look at my phone?</summary><div class="ans"><p>Only to make a choice. The story plays in your earbuds. When a scene ends you look down, tap one of four big buttons, and keep going.</p></div></details>
@@ -920,7 +1114,7 @@ const links = [...document.querySelectorAll('.navLinks a')];
 const spy = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
 }), { rootMargin:'-45% 0px -50% 0px' });
-['how','game','world','activities','pricing','faq'].forEach(id => spy.observe($(id)));
+['how','game','character','world','activities','pricing','faq'].forEach(id => spy.observe($(id)));
 
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
