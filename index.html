@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>RuneRun</title>
-<meta name="description" content="RuneRun is a fantasy adventure that plays in your earbuds while you run. Run to runes on real streets, choose what happens, and level up by the kilometre.">
+<meta name="description" content="RuneRun is a fantasy adventure that plays in your earbuds while you run. Every 400 metres, two things wait on the road: pick one, choose what happens, and level up by the kilometre.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='236' fill='%231a1008'/%3E%3Ccircle cx='512' cy='512' r='360' fill='none' stroke='%23c4a04a' stroke-width='34' stroke-dasharray='521.49 44' stroke-dashoffset='260.75'/%3E%3Ccircle cx='512' cy='512' r='280' fill='none' stroke='%238b7355' stroke-width='24' stroke-dasharray='399.82 40' stroke-dashoffset='419.82'/%3E%3Cpath d='M512 402 622 512 512 622 402 512Z M512 462.5 561.5 512 512 561.5 462.5 512Z' fill='%23c4a04a' fill-rule='evenodd'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500;700&family=Roboto:wght@400;500;700;800&display=swap">
@@ -127,10 +127,10 @@ nav .wrap { display:flex; align-items:center; gap:14px; height:66px; }
 .replay { margin-left:auto; width:32px; height:32px; border-radius:16px; border:1px solid #5a4a3a;
   display:flex; align-items:center; justify-content:center; color:#C4A04A; font-size:17px; }
 .opts { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
-.opt { background:#2a1f14; border:1px solid #3a2a1a; border-radius:14px; height:78px; padding:10px;
-  display:flex; align-items:flex-end; color:#E8DCC8; font-size:12.5px; font-weight:700; line-height:1.25;
+.opt { background:#3a2b1a; border:1.5px solid #a8843c; border-radius:14px; height:78px; padding:10px;
+  display:flex; align-items:center; justify-content:center; text-align:center; color:#E8DCC8; font-size:12.5px; font-weight:700; line-height:1.25;
   transition:background .2s, border-color .2s, transform .2s, opacity .3s; position:relative; }
-.opt::before { content:attr(data-n); position:absolute; top:9px; left:10px; font-family:var(--mono);
+.opt::before { display:none; content:attr(data-n); position:absolute; top:9px; left:10px; font-family:var(--mono);
   font-size:9px; color:#5a4a3a; font-weight:700; }
 .opt.tap { background:#C4A04A; border-color:#C4A04A; color:#1a1008; transform:scale(.96); }
 .opt.tap::before { color:#1a1008; }
@@ -147,7 +147,38 @@ nav .wrap { display:flex; align-items:center; gap:14px; height:66px; }
   white-space:nowrap; pointer-events:none; box-shadow:0 14px 40px rgba(0,0,0,.5); }
 .result.show { opacity:1; transform:translate(-50%,-50%) scale(1); }
 .result .mci { font-size:20px; }
+/* the app's own header, over the map */
+.appTop { display:flex; align-items:center; gap:9px; padding:36px 18px 0; }
+.appTop .mci { color:#C4A04A; font-size:20px; }
+.appTop b { display:block; color:#C4A04A; font-size:15px; font-weight:800; letter-spacing:.6px; line-height:1.1; }
+.appTop small { color:#8B7355; font-size:8.5px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; }
+/* the charge ring in the peek row */
+.ring { --p:0%; width:34px; height:34px; border-radius:17px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+  background:conic-gradient(#C4A04A var(--p), #3a2a1a 0); position:relative; }
+.ring::before { content:""; position:absolute; inset:3px; border-radius:50%; background:#1e150d; }
+.ring .mci { position:relative; font-size:15px; color:#C4A04A; }
+.ring.full { background:#C4A04A; box-shadow:0 0 0 5px rgba(196,160,74,.18); } .ring.full::before { background:#C4A04A; } .ring.full .mci { color:#1a1008; }
+.pkT { display:flex; flex-direction:column; min-width:0; }
+.peek .pkS { color:#8B7355; font-size:8.5px; font-weight:700; letter-spacing:1.3px; text-transform:uppercase; }
+.peek .pk2 { color:#E8DCC8; font-size:17px; font-weight:800; } .peek .pk2 small { color:#8B7355; font-size:10px; font-weight:600; }
+.dStat.dBig b { font-size:21px; }
+.dBtn.pauseBtn { background:transparent; border:1.5px solid #C4A04A; color:#C4A04A; }
+/* the buzz, and the two sides */
+.sheet.buzz { animation:buzz .32s linear 2; }
+@keyframes buzz { 0%,100%{transform:none} 20%{transform:translateX(-4px)} 40%{transform:translateX(4px)} 60%{transform:translateX(-3px)} 80%{transform:translateX(3px)} }
+.opts.offer { gap:10px; }
+.side { height:226px; background:#3a2b1a; border:1.5px solid #a8843c; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:7px; padding:12px 10px; text-align:center; transition:transform .2s, opacity .3s, background .2s, border-color .2s; }
+.sOrb { width:44px; height:44px; border-radius:22px; border:2px solid var(--c); background:#1a1008; color:var(--c); display:flex; align-items:center; justify-content:center;
+  font-size:21px; box-shadow:0 0 14px color-mix(in srgb, var(--c) 35%, transparent); }
+.sKind { color:var(--c); font-size:9px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; }
+.sLine { color:#E8DCC8; font-size:12.5px; font-weight:700; line-height:1.3; }
+.side.tap { background:#4a3818; border-color:#E8C46A; transform:scale(.97); }
+.opts.dim .side:not(.tap) { opacity:.25; }
+.sheet.offer .pill { display:none; }
+.sheet .peek { transition:opacity .2s; } .sheet.open .peek { display:none; } .sheet.open .sheetBody { padding-top:12px; }
 @media (max-width:400px) { .phone { transform:scale(.9); margin:-30px 0; } }
+@media (max-width:600px) { .phoneWrap::before { width:100%; } }
 
 /* sections: B's skeleton, A's heads */
 section { padding:100px 0; }
@@ -213,52 +244,44 @@ section + section { border-top:1px solid var(--line-q); }
 @media (max-width:960px) { .feats { grid-template-columns:1fr 1fr; } }
 @media (max-width:640px) { .feats { grid-template-columns:1fr; } }
 
-/* combat */
-.fight { background:var(--surf-low); border:1px solid var(--line-q); border-radius:18px; padding:22px; font-family:var(--app); }
-.foe { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
-.foe .av { width:52px; height:52px; border-radius:14px; background:rgba(224,74,58,.14); border:1px solid rgba(224,74,58,.45);
-  display:flex; align-items:center; justify-content:center; font-size:26px; color:#E04A3A; transition:transform .1s; }
-.foe .av.hit { animation:shake .35s; }
-@keyframes shake { 0%,100%{transform:none} 25%{transform:translateX(-5px) rotate(-4deg)} 75%{transform:translateX(5px) rotate(4deg)} }
-.foe b { color:#E8DCC8; font-size:16px; font-weight:800; display:block; }
-.foe small { color:#8B7355; font-size:11.5px; letter-spacing:.4px; }
-.hpBar { height:8px; background:#3a2a1a; border-radius:4px; overflow:hidden; margin-top:6px; width:190px; max-width:100%; }
-.hpBar i { display:block; height:100%; background:#E04A3A; width:100%; transition:width .6s cubic-bezier(.3,1,.4,1); }
-.rollRow { display:flex; align-items:center; gap:18px; padding:18px; background:#1a1008; border:1px solid #3a2a1a; border-radius:14px; margin-bottom:14px; }
-.d20 { width:74px; height:74px; position:relative; flex-shrink:0; }
-.d20 svg { position:absolute; inset:0; width:100%; height:100%; transition:transform .1s; }
-.d20 .v { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--display);
-  font-weight:700; font-size:24px; color:#E8DCC8; font-variant-numeric:tabular-nums; }
-.d20.spin svg { animation:spin .5s linear infinite; }
-@keyframes spin { to { transform:rotate(360deg); } }
-.math { font-size:13px; color:#8B7355; line-height:1.7; font-variant-numeric:tabular-nums; flex:1; min-height:66px; }
-.math b { color:#E8DCC8; }
-.math .hitT { color:var(--green); font-weight:800; } .math .missT { color:var(--red); font-weight:800; } .math .critT { color:var(--gold); font-weight:800; }
-.fightBtns { display:flex; gap:10px; }
-.fightBtns .btn { flex:1; justify-content:center; }
-.log { margin-top:12px; font-family:var(--mono); font-size:11px; color:var(--faint); min-height:18px; }
+/* the saga */
+.saga { display:flex; flex-direction:column; gap:14px; font-family:var(--app); }
+.sagaCard { border:1.5px solid #F07A3C; border-radius:18px; padding:18px; background:linear-gradient(160deg,#2a2033,#1e150d 70%); box-shadow:0 30px 80px rgba(0,0,0,.45); }
+.sagaTop { display:flex; align-items:center; gap:14px; }
+.sagaOrb { width:54px; height:54px; border-radius:27px; border:2px solid #F07A3C; background:#1a1008; color:#F07A3C; display:flex; align-items:center; justify-content:center;
+  font-size:26px; box-shadow:0 0 0 6px rgba(240,122,60,.12); flex-shrink:0; }
+.sagaKick { color:#F07A3C; font-size:10.5px; font-weight:800; letter-spacing:1.8px; text-transform:uppercase; }
+.sagaName { color:#E8DCC8; font-family:var(--display); font-size:22px; font-weight:700; line-height:1.15; }
+.sagaTag { color:#8B7355; font-size:12px; }
+.sagaBar { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin:16px 0 14px; }
+.sagaBar i { height:6px; border-radius:3px; background:#3a2a1a; transition:background .4s; }
+.sagaBar i.on { background:#F07A3C; }
+.sagaNext { display:flex; align-items:center; gap:7px; color:#E8DCC8; font-size:13px; } .sagaNext .mci { color:#F07A3C; font-size:16px; }
+.sagaNext em { color:#F07A3C; font-style:normal; font-weight:700; }
+.sagaPath { list-style:none; margin:0; padding:4px 0 0 6px; display:flex; flex-direction:column; }
+.sagaPath li { display:flex; gap:14px; align-items:flex-start; position:relative; padding-bottom:14px; }
+.sagaPath li:not(:last-child)::after { content:""; position:absolute; left:13px; top:28px; bottom:0; width:2px; background:var(--line-q); }
+.pDot { width:28px; height:28px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0;
+  border:1.5px solid var(--line); color:var(--faint); background:var(--ground); }
+.sagaPath b { display:block; color:var(--parch); font-size:14px; font-weight:700; } .sagaPath small { color:var(--muted); font-size:12px; }
+.sagaPath .done .pDot { background:#F07A3C; border-color:#F07A3C; color:#1a1008; }
+.sagaPath .now .pDot { border-color:#F07A3C; color:#F07A3C; box-shadow:0 0 0 5px rgba(240,122,60,.12); }
+.sagaPath .now b { color:#F07A3C; }
+.sagaPath .sealed b, .sagaPath .sealed small { color:var(--faint); }
+.placePic { position:relative; margin:-22px -22px 14px; border-radius:22px 22px 0 0; overflow:hidden; height:190px; }
+.placePic svg { position:absolute; inset:0; width:100%; height:100%; }
+.placeName { position:absolute; left:18px; right:18px; bottom:12px; }
+.placeName b { display:block; color:#E8DCC8; font-family:var(--display); font-size:24px; font-weight:700; }
+.placeName i { color:#c9bda9; font-size:12.5px; }
+.tile.locked { border-style:dashed; } .tile.locked > .mci, .tile.locked b { opacity:.6; }
+.price { position:absolute; top:9px; right:9px; display:inline-flex; align-items:center; gap:3px; border:1px solid #3a2a1a; border-radius:9px;
+  padding:2px 7px; font-family:var(--app); font-size:11px; font-weight:800; color:#8B7355; } .price .mci { font-size:11px !important; }
 .defeat { margin-top:22px; padding:16px 18px; border-left:2px solid var(--line-s); color:var(--muted); font-size:.98rem; }
 .defeat strong { color:var(--parch); font-weight:400; }
 
 /* an example place */
 .place { background:var(--surf-low); border:1px solid var(--line-q); border-radius:22px; padding:22px; font-family:var(--app);
   max-width:420px; margin:0 auto; position:relative; box-shadow:0 30px 80px rgba(0,0,0,.45); }
-.hubBanner { display:flex; flex-direction:column; align-items:center; gap:6px; padding:18px 16px; background:#2a1f14; border:1px solid #8B7355;
-  border-radius:16px; margin-bottom:12px; text-align:center; }
-.hubBanner .mci { font-size:32px; color:#C4A04A; animation:bob 3.2s ease-in-out infinite; }
-@keyframes bob { 50% { transform:translateY(-3px); } }
-.hubBanner b { color:#C4A04A; font-size:21px; font-weight:700; letter-spacing:2px; }
-.hubBanner i { color:#8B7355; font-size:12.5px; }
-.startBtn { display:flex; align-items:center; gap:14px; background:var(--brass); color:#1a1008; border-radius:16px; padding:16px;
-  margin-bottom:12px; position:relative; overflow:hidden; }
-.startBtn > .mci { font-size:28px; }
-.startBtn div { flex:1; }
-.startBtn b { display:block; font-size:17px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
-.startBtn small { color:#3a2a1a; font-size:12px; }
-.startBtn .chev { font-size:24px; }
-.startBtn::after { content:""; position:absolute; top:0; bottom:0; width:40%; left:-50%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent); animation:sheen 3.4s ease-in-out infinite; }
-@keyframes sheen { 0%,60% { left:-50%; } 100% { left:120%; } }
 .place .tiles { max-width:none; margin:0; gap:12px; }
 .place .tile { padding:16px; gap:7px; }
 .place .tile .mci { font-size:28px; }
@@ -498,8 +521,8 @@ footer .brand svg { width:22px; height:22px; }
   <header class="hero">
     <div class="heroCopy">
       <div class="eyebrow rv">A running game for your earbuds</div>
-      <h1 class="rv d1">Run to the rune.<br><em>Choose what happens.</em></h1>
-      <p class="lede rv d2">RuneRun is a fantasy adventure you play while you run. Runes appear on the <strong>real streets around you</strong>. Run to one, and a narrator tells you what you find there. Tap one of four choices, and the story answers.</p>
+      <h1 class="rv d1">Every 400 metres,<br><em>two things wait.</em></h1>
+      <p class="lede rv d2">RuneRun is a fantasy adventure you play while you run. Running fills the charge. When it is full, the phone buzzes and a narrator tells you <strong>what waits on your left and on your right</strong>. Pick one, and the scene plays in your earbuds. Tap one of four choices, and the story answers.</p>
       <div class="ctaRow rv d3">
         <a class="btn" href="#get"><span class="mci">&#xf02bc;</span>Coming to Google Play</a>
         <a class="btn ghost" href="#how">See how it works</a>
@@ -507,18 +530,18 @@ footer .brand svg { width:22px; height:22px; }
     </div>
 
     <div class="phoneWrap rv d2">
-      <div class="phone" role="img" aria-label="The RuneRun run screen: a runner moving through streets, reaching runes and choosing from four options">
+      <div class="phone" role="img" aria-label="The RuneRun run screen: running fills the charge, two scenes are offered left and right, the runner picks one and chooses from four options">
         <div class="screen">
           <canvas id="map"></canvas>
-          <div class="statusTop"></div>
+          <div class="statusTop"><div class="appTop"><span class="mci">&#xf0787;</span><div><b>Adventure</b><small>The Rusty Flagon</small></div></div></div>
           <div class="notch"></div>
           <div class="result" id="result"><span class="mci" id="resIco"></span><span id="resTxt"></span></div>
           <div class="sheet" id="sheet">
             <div class="grip"></div>
-            <div class="peek"><span class="mci" id="pkIco">&#xf0352;</span><span class="pk1" id="pk1">Nearest rune</span><span class="pk2" id="pk2">—</span></div>
+            <div class="peek"><span class="ring" id="ring"><span class="mci">&#xf0ae2;</span></span><div class="pkT"><span class="pk1" id="pk1">Runes charge as you run</span><span class="pkS" id="pkS">Charging</span></div><span class="pk2" id="pk2">400<small> m</small></span></div>
             <div class="sheetBody">
               <div class="sbHead">
-                <div class="kindBadge" id="kBadge"><span class="mci" id="kIco"></span></div>
+                <div class="kindBadge" id="kBadge"><span class="mci" id="kIco">&#xf0ae2;</span></div>
                 <div><div class="sbT" id="kName">Cache</div><div class="sbS"><span class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="kState">Narrating</span></div></div>
                 <div class="replay"><span class="mci">&#xf0459;</span></div>
               </div>
@@ -527,10 +550,10 @@ footer .brand svg { width:22px; height:22px; }
             </div>
           </div>
           <div class="dock">
-            <div class="dStat"><b id="dTime">0:00</b><span>Time</span></div>
+            <div class="dStat dBig"><b id="dTime">0:00</b><span>Time</span></div>
             <div class="dStat"><b id="dDist">0.00</b><span>km</span></div>
             <div class="dStat"><b id="dPace">5:32</b><span>/km</span></div>
-            <div class="dBtn"><span class="mci">&#xf03e4;</span></div>
+            <div class="dBtn pauseBtn"><span class="mci">&#xf03e4;</span></div>
             <div class="dBtn stopBtn"><span class="mci">&#xf04db;</span></div>
           </div>
         </div>
@@ -546,27 +569,27 @@ footer .brand svg { width:22px; height:22px; }
     <div class="secHead rv"><span class="num">01</span><span class="lbl">How it works</span></div>
     <div class="sh">
       <h2 class="rv">Three things happen on every run.</h2>
-      <p class="lede rv d1">You run your normal route, or go looking. The phone stays in your pocket until you reach a rune.</p>
+      <p class="lede rv d1">Run your normal route. There is nowhere you have to go: the story comes to you, and the phone stays in your pocket until it buzzes.</p>
     </div>
     <div class="steps">
       <div class="step rv"><span class="n">1</span><div class="ico"><span class="mci">&#xf070e;</span></div><h3>Start a run</h3>
-        <p>Tap Start Run and go. GPS tracks your distance, time and pace. Ten runes appear on real streets around you, 200 to 650 metres away, in every direction.</p></div>
-      <div class="step rv d1"><span class="n">2</span><div class="ico"><span class="mci">&#xf02cb;</span></div><h3>Reach a rune</h3>
-        <p>Pick one and run to it. Within about 40 metres it lights up. Tap it, and the narrator starts the scene in your earbuds: a traveller, an ambush, a hidden cache.</p></div>
-      <div class="step rv d2"><span class="n">3</span><div class="ico"><span class="mci">&#xf0741;</span></div><h3>Choose what you do</h3>
-        <p>Four big buttons, easy to hit mid-stride. A hidden dice roll decides how well it goes. Win gold, find gear, lose health, or start a fight. Then run on.</p></div>
+        <p>Hold the Run button for a second and go. GPS tracks your distance, time and pace, and draws your route on the real streets around you.</p></div>
+      <div class="step rv d1"><span class="n">2</span><div class="ico"><span class="mci">&#xf0ae2;</span></div><h3>Fill the charge</h3>
+        <p>Every 400 metres of running fills it. The phone buzzes, and the narrator tells you what waits on your left and on your right: a traveller, an ambush, a hidden cache.</p></div>
+      <div class="step rv d2"><span class="n">3</span><div class="ico"><span class="mci">&#xf0741;</span></div><h3>Pick a side, then choose</h3>
+        <p>Tap a side and the scene plays where you stand. Then four big buttons, easy to hit mid-stride. A hidden roll decides how well it goes: gold, gear, a job, or a few hits. Then run on.</p></div>
     </div>
-    <p class="note rv">Hunt for runes and you find one about <b>every 300 m</b>. On a fixed route you pass one about <b>every 650 m</b>. Either way, a 5 km run is a handful of scenes.</p>
+    <p class="note rv">One scene every <b>400 m</b>, so a 5 km run is <b>about a dozen</b>. Pause the run, or stay in a scene, and the charge waits for you.</p>
 
     <div class="sub">
       <div class="subHead">
-        <h2 class="rv">You find out what it is when you get there.</h2>
-        <p class="rv d1">On the map every rune looks the same. Here are three of them. The rest you'll meet on the road.</p>
+        <h2 class="rv">You hear two. You pick one.</h2>
+        <p class="rv d1">Each side is a different kind of scene, and you get one line about each before you choose. Here are three kinds. The rest you'll meet on the road.</p>
       </div>
       <div class="runeGrid" id="runeGrid"></div>
       <div class="more rv" id="more">
         <div class="moreOrbs" id="moreOrbs"></div>
-        <div><b>And many more</b><span>Some are common, some you might see once a season. We're not saying which. Run and find out.</span></div>
+        <div><b>And many more</b><span>Riddles, liars at a fork in the road, things only you are carrying. About one charge in ten is something rare. We're not saying what.</span></div>
       </div>
     </div>
   </div>
@@ -581,46 +604,41 @@ footer .brand svg { width:22px; height:22px; }
       <p class="lede rv d1">Your character keeps everything between runs: level, gold, gear and health. Here is what there is to do.</p>
     </div>
     <div class="feats rv">
-      <div class="feat"><div class="ico"><span class="mci">&#xf1155;</span></div><h3>Fights with real dice</h3>
-        <p>Combat uses the D&amp;D 5e rules. Roll a d20, add your strength, and beat the enemy's armour to hit. Attack, use an ability, or try to run away.</p></div>
+      <div class="feat"><div class="ico"><span class="mci">&#xf0787;</span></div><h3>Fights, told as story</h3>
+        <p>No menus, no dice to watch. You choose how you meet it, a hidden roll decides how it goes, and the narrator tells you. Your gear and your level make the difference.</p></div>
       <div class="feat"><div class="ico"><span class="mci">&#xf12bd;</span></div><h3>Level up by running</h3>
         <p>No grinding. Kilometres are the only way to level up. <span class="num">5 km</span> gets you to level 2, and <span class="num">250 km</span> to level 10.</p></div>
       <div class="feat"><div class="ico"><span class="mci">&#xf0a01;</span></div><h3>New places to open</h3>
-        <p>You start at a tavern called The Rusty Flagon. As you level up, the road opens further out. What is out there is yours to find.</p></div>
+        <p>You start at a tavern called The Rusty Flagon. As you level up, new places open, and you travel between them on The Road. What is out there is yours to find.</p></div>
       <div class="feat"><div class="ico"><span class="mci">&#xf04dc;</span></div><h3>Shops that stay put</h3>
         <p>Every place has a shop, and its list never reshuffles. A sword you can't afford today is there, at the same price, when you come back.</p></div>
-      <div class="feat"><div class="ico"><span class="mci">&#xf04e5;</span></div><h3>Abilities and gear</h3>
-        <p>Some levels teach you a new ability, and some make you choose between two. Weapons and armour come from shops, fights and the road.</p></div>
+      <div class="feat"><div class="ico"><span class="mci">&#xf0e10;</span></div><h3>What you carry matters</h3>
+        <p>Your gear and the things on your belt show up in the story. When something you carry fits a scene, one of the four choices uses it.</p></div>
       <div class="feat"><div class="ico"><span class="mci">&#xf0068;</span></div><h3>Never the same story</h3>
         <p>An AI writes every scene around where you are and what you carry. No two runs tell the same story, and your choices change what comes next.</p></div>
     </div>
 
     <div class="sub two">
       <div>
-        <h2 class="rv">The dice are real.</h2>
-        <p class="rv d1">Fights are rolled on your phone. The AI doesn't decide if you hit. <strong>d20 + Strength + proficiency</strong> against the enemy's armour, weapon dice for damage, doubled on a natural 20.</p>
-        <p class="rv d1">The narrator only comes back once it's over, to tell you how it went.</p>
-        <div class="defeat rv d2">Lose, and the story stops. <strong>The run doesn't.</strong> Your kilometres still count, and you're back on your feet for the next one.</div>
+        <h2 class="rv">A story that carries on.</h2>
+        <p class="rv d1">Follow a saga and every run is the next part of it. <strong>Eight parts, one per run</strong> of a kilometre or more. The scenes on that run are written around it, so the road changes as the story does.</p>
+        <p class="rv d1">Scenes can also offer you a job. Accept it, and its rune waits further up the road. Not tonight? <strong>You carry it to the next run</strong>, chapter by chapter.</p>
+        <div class="defeat rv d2">Lose a fight, and the story stops. <strong>The run doesn't.</strong> Your kilometres still count, and you're back on your feet for the next one.</div>
       </div>
-      <div class="fight rv d1">
-        <div class="foe">
-          <div class="av" id="foeAv"><span class="mci">&#xf0787;</span></div>
-          <div><b>Bandit Scout</b><small>AC 13 · <span id="foeHpTxt">14</span> / 14 HP</small><div class="hpBar"><i id="foeHp"></i></div></div>
+      <div class="saga rv d1" id="saga">
+        <div class="sagaCard">
+          <div class="sagaTop"><div class="sagaOrb"><span class="mci">&#xf0238;</span></div>
+            <div><div class="sagaKick">Part <b id="sagaN">3</b> of 8</div><div class="sagaName">The Dragon Wakes</div><div class="sagaTag">Fire · it builds</div></div></div>
+          <div class="sagaBar" id="sagaBar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="sagaNext"><span class="mci">&#xf046e;</span><b>Next run:</b><em>The shadow</em></div>
         </div>
-        <div class="rollRow">
-          <div class="d20" id="d20">
-            <svg viewBox="0 0 100 100"><polygon points="50,4 93,28 93,72 50,96 7,72 7,28" fill="#2a1f14" stroke="#c4a04a" stroke-width="3"/>
-              <polygon points="50,22 76,66 24,66" fill="none" stroke="#5a4a3a" stroke-width="2"/>
-              <path d="M50 4 50 22 M93 28 76 66 M7 28 24 66 M50 96 24 66 M50 96 76 66 M93 72 76 66 M7 72 24 66 M93 28 50 22 M7 28 50 22" stroke="#5a4a3a" stroke-width="1.5"/></svg>
-            <div class="v" id="d20v">20</div>
-          </div>
-          <div class="math" id="math">Longsword · 1d8 slashing<br>+3 STR · +2 proficiency</div>
-        </div>
-        <div class="fightBtns">
-          <button class="btn" id="atk"><span class="mci">&#xf04e5;</span>Attack</button>
-          <button class="btn ghost" id="rst">Reset</button>
-        </div>
-        <div class="log" id="log">Tap attack.</div>
+        <ol class="sagaPath" id="sagaPath">
+          <li class="done"><span class="pDot"><span class="mci">&#xf012c;</span></span><div><b>Smoke on the mountain</b><small>Sun 2 Nov · 5.2 km</small></div></li>
+          <li class="done"><span class="pDot"><span class="mci">&#xf012c;</span></span><div><b>Burned fields</b><small>Wed 5 Nov · 4.1 km</small></div></li>
+          <li class="now"><span class="pDot"><span class="mci">&#xf046e;</span></span><div><b>The shadow</b><small>Your next run</small></div></li>
+          <li class="sealed"><span class="pDot"><span class="mci">&#xf033e;</span></span><div><b>Sealed</b><small>Part 4</small></div></li>
+          <li class="sealed"><span class="pDot"><span class="mci">&#xf033e;</span></span><div><b>Sealed</b><small>Parts 5 to 8</small></div></li>
+        </ol>
       </div>
     </div>
   </div>
@@ -633,29 +651,38 @@ footer .brand svg { width:22px; height:22px; }
     <div class="two">
       <div>
         <div class="eyebrow rv">One place on the map</div>
-        <h2 class="rv">Crossroads Town.</h2>
-        <p class="lede rv d1">A bustling market town at the crossroads. Cart wheels creak on cobblestone, a blacksmith hammers away, and traders hawk their wares.</p>
+        <h2 class="rv">Forest Outpost.</h2>
+        <p class="lede rv d1">A wooden watchtower rises above the canopy. Rangers patrol the perimeter.</p>
         <p class="rv d1">Kilometres are your XP. Run far enough and the road opens to somewhere new. We won't tell you where, or how many. Every place you reach has <strong>the same four tiles in the same corners</strong>, so you always know where things are:</p>
         <ul class="cornerList rv d2">
-          <li><b>Top left</b><span>Something only this place has. Here, the Quest Board: bounties and rumours.</span></li>
-          <li><b>Top right</b><span>A shop whose list never reshuffles. Here, The Iron Ledger.</span></li>
-          <li><b>Bottom left</b><span>Somewhere to pay for your health back. Here, The Temple.</span></li>
-          <li><b>Bottom right</b><span>Fast travel to anywhere you have already been.</span></li>
+          <li><b>Top left</b><span>Something only this place has, bought once with gold you find on the road. Here, the Trial Board: swear to a timed run and beat the clock.</span></li>
+          <li><b>Top right</b><span>A shop whose list never reshuffles. Here, The Fletcher.</span></li>
+          <li><b>Bottom left</b><span>Somewhere to pay for your health back. Here, the Herbalist.</span></li>
+          <li><b>Bottom right</b><span>The Road, to any place your level has opened.</span></li>
         </ul>
       </div>
       <div class="rv d1">
         <div class="place" id="place">
-          <div class="hubBanner">
-            <span class="mci">&#xf0dd4;</span>
-            <b>Crossroads Town</b>
-            <i>A bustling market town at the crossroads. Traders hawk their wares.</i>
+          <div class="placePic">
+            <svg viewBox="0 0 412 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="fSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a33"/><stop offset="1" stop-color="#3a3a2a"/></linearGradient>
+                <linearGradient id="fFade" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#1e150d" stop-opacity="0"/><stop offset="1" stop-color="#1e150d"/></linearGradient></defs>
+              <rect width="412" height="200" fill="url(#fSky)"/>
+              <circle cx="330" cy="46" r="16" fill="#e8dcc8" opacity=".75"/>
+              <g fill="#22301f"><path d="M0 150 30 80 60 150Z M40 150 75 70 110 150Z M300 150 335 76 370 150Z M350 150 385 64 420 150Z"/></g>
+              <g fill="#2c3a24"><path d="M-10 170 25 100 60 170Z M60 170 92 108 124 170Z M270 170 305 98 340 170Z M330 170 368 92 406 170Z"/></g>
+              <g fill="#3a2a1a"><rect x="188" y="62" width="8" height="98"/><rect x="226" y="62" width="8" height="98"/><path d="M182 62 211 34 240 62Z" fill="#4a3522"/><rect x="186" y="62" width="50" height="22" fill="#2a1f14"/><rect x="200" y="68" width="10" height="10" fill="#e0a64a" opacity=".8"/>
+                <path d="M190 100 232 130 M232 100 190 130" stroke="#3a2a1a" stroke-width="4"/></g>
+              <rect y="150" width="412" height="50" fill="#22301f"/>
+              <rect width="412" height="200" fill="url(#fFade)"/>
+            </svg>
+            <div class="placeName"><b>Forest Outpost</b><i>A wooden watchtower rises above the canopy.</i></div>
           </div>
-          <div class="startBtn"><span class="mci">&#xf0787;</span><div><b>Start Adventure</b><small>Venture into the unknown</small></div><span class="mci chev">&#xf0142;</span></div>
           <div class="tiles" id="tiles">
-            <div class="tile"><span class="mci">&#xf0a01;</span><b>Quest Board</b><small>Bounties &amp; rumors</small></div>
-            <div class="tile"><span class="mci">&#xf0110;</span><b>The Iron Ledger</b><small>Buy &amp; sell wares</small></div>
-            <div class="tile"><span class="mci">&#xf0144;</span><b>The Temple</b><small>Rest &amp; heal</small></div>
-            <div class="tile"><span class="mci">&#xf0352;</span><b>Fast Travel</b><small>Skip the journey</small></div>
+            <div class="tile locked"><span class="price"><span class="mci">&#xf033e;</span>350</span><span class="mci">&#xf023c;</span><b>Trial Board</b><small>Swear a timed trial</small></div>
+            <div class="tile"><span class="mci">&#xf1841;</span><b>The Fletcher</b><small>Reach &amp; woodcraft</small></div>
+            <div class="tile"><span class="mci">&#xf032a;</span><b>Herbalist</b><small>Rest &amp; heal</small></div>
+            <div class="tile"><span class="mci">&#xf0781;</span><b>The Road</b><small>Go to another place</small></div>
           </div>
         </div>
         <div class="roadOn"><span>The road goes on</span><i></i></div>
@@ -712,10 +739,10 @@ footer .brand svg { width:22px; height:22px; }
         <h2 class="rv" style="margin-bottom:32px">Built to be used without looking.</h2>
         <ul class="checks">
           <li class="rv"><span class="ck mci">&#xf012c;</span><div><b>The story is audio</b><p>Everything is read to you. There is no text to read on screen, only the four choices.</p></div></li>
-          <li class="rv d1"><span class="ck mci">&#xf012c;</span><div><b>Big buttons</b><p>The four choices are large tiles in a 2×2 grid, easy to hit while you are moving.</p></div></li>
+          <li class="rv d1"><span class="ck mci">&#xf012c;</span><div><b>Big buttons, and a buzz</b><p>The phone buzzes when the charge is full. The two sides and the four choices are large tiles, easy to hit while you are moving.</p></div></li>
           <li class="rv d1"><span class="ck mci">&#xf012c;</span><div><b>Pause and stop, always</b><p>Time, distance, pace, pause and end sit at the bottom of the screen during scenes and fights.</p></div></li>
           <li class="rv d2"><span class="ck mci">&#xf012c;</span><div><b>A proper run log</b><p>Every run is saved with its route, kilometre splits, pace and every scene you played.</p></div></li>
-          <li class="rv d2"><span class="ck mci">&#xf012c;</span><div><b>Kilometres or miles</b><p>Pick your unit, choose one of three narrator voices, and turn the music and haptics on or off.</p></div></li>
+          <li class="rv d2"><span class="ck mci">&#xf012c;</span><div><b>Kilometres or miles</b><p>Pick your unit, choose one of four narrator voices, and turn the music and haptics on or off.</p></div></li>
         </ul>
       </div>
       <div class="quote rv d1" id="quote">
@@ -766,8 +793,9 @@ footer .brand svg { width:22px; height:22px; }
     <div class="sh"><h2 class="rv">Common questions.</h2></div>
     <div class="faq">
       <details class="rv" open><summary>Do I have to look at my phone?</summary><div class="ans"><p>Only to make a choice. The story plays in your earbuds. When a scene ends you look down, tap one of four big buttons, and keep going.</p></div></details>
-      <details class="rv"><summary>Do I need to know Dungeons &amp; Dragons?</summary><div class="ans"><p>No. The dice are rolled for you and the maths is done by the app. If you do know D&amp;D, you will recognise the rules: d20 to hit, armour class, strength and dexterity.</p></div></details>
-      <details class="rv"><summary>Does it work on a treadmill?</summary><div class="ans"><p>No. RuneRun uses GPS to place runes on real streets and to measure your distance, so you need to be outside.</p></div></details>
+      <details class="rv"><summary>How often does something happen?</summary><div class="ans"><p>Every 400 metres of running. Pause the run, or stay in a scene, and the charge waits. A 5 km run is about a dozen scenes.</p></div></details>
+      <details class="rv"><summary>Do I need to know Dungeons &amp; Dragons?</summary><div class="ans"><p>No. There are no rules to learn. Your character has the familiar stats, the app does the sums, and the narrator tells you how it went.</p></div></details>
+      <details class="rv"><summary>Does it work on a treadmill?</summary><div class="ans"><p>No. RuneRun uses GPS to measure your distance, fill the charge and draw your route, so you need to be outside.</p></div></details>
       <details class="rv"><summary>What happens if my character dies?</summary><div class="ans"><p>The story stops, but your run does not. You keep running and your distance still counts toward your level. When you end the run, your character comes back with some health.</p></div></details>
       <details class="rv"><summary>Which phones does it run on?</summary><div class="ans"><p>RuneRun is coming to Android first.</p></div></details>
       <details class="rv"><summary>What counts as one of my four free runs?</summary><div class="ans"><p>Any run you start and save. The count resets on the first of each month.</p></div></details>
@@ -822,21 +850,12 @@ setTimeout(() => document.querySelectorAll('[data-count]').forEach(el => countUp
 
 /* ---------- rune kinds ---------- */
 const KINDS = {
-  traveller:{ name:'Traveller', ico:0xf0b59, c:'#C4A04A', d:'Someone on the road. The longest conversations.', tag:'Up to 6 exchanges',
-    opts:['Share your fire, ask her name','Ask what is on the road ahead','Look at what she is selling','Nod and keep running'], res:[[0xf0bc2,'Quest rune placed ahead','#E8883A'],[0xf0352,'A rune marked on your map','#C4A04A'],[0xf0e10,'Bought: Tinker\'s Compass · −8 gold','#5FA8DC'],[0xf046e,'She waves you on','#8B7355']] },
-  cache:{ name:'Cache', ico:0xf0726, c:'#FFD700', d:'Something hidden. Worth checking for traps.', tag:'Often gold',
-    opts:['Pry the lid open','Check for traps','Grab it and go','Leave it'], res:[[0xf124f,'+24 gold','#FFD700'],[0xf124f,'Trap disarmed · +24 gold','#FFD700'],[0xf02d1,'Needle trap · −3 HP, +24 gold','#e0776f'],[0xf046e,'Left for someone else','#8B7355']] },
-  ambush:{ name:'Ambush', ico:0xf0787, c:'#E04A3A', d:'A fight. Short and sharp, two exchanges.', tag:'Combat',
-    opts:['Draw your sword','Shout a warning','Sprint past','Throw your pack'], res:[[0xf0538,'Victory · −4 HP','#6BD46E'],[0xf0538,'They scatter · −1 HP','#6BD46E'],[0xf046e,'Outran them · −2 HP','#e0776f'],[0xf0e10,'Escaped · lost 10 gold','#e0776f']] },
-  waystone:{ name:'Waystone', ico:0xf05e2, c:'#7FC98A', d:'A roadside shrine. A moment to recover.', tag:'Often healing',
-    opts:['Light the candle','Read the carving','Rest a moment','Pass it by'], res:[[0xf02d1,'+6 HP','#6BD46E'],[0xf0352,'A rune marked on your map','#C4A04A'],[0xf02d1,'+4 HP','#6BD46E'],[0xf046e,'You run on','#8B7355']] },
-  pedlar:{ name:'Pedlar', ico:0xf04dc, c:'#5FA8DC', d:'A trader with a pack full of odd things.', tag:'Buy & sell',
-    opts:['See his wares','Haggle hard','Sell your ore','Wave and go'], res:[[0xf0e10,'Bought: Iron Ring · −12 gold','#5FA8DC'],[0xf0e10,'Bought: Iron Ring · −7 gold','#5FA8DC'],[0xf124f,'Sold your ore · +11 gold','#FFD700'],[0xf046e,'He tips his hat','#8B7355']] },
-  relic:{ name:'Relic', ico:0xf011a, c:'#B07FD0', d:'An old place with a story still in it.', tag:'Lore', opts:[], res:null },
-  hoard:{ name:'Hoard', ico:0xf01c8, c:'#FFE9A8', d:'A proper pile of treasure. Rare.', tag:'Legendary', opts:[], res:null },
-  bargain:{ name:'Bargain', ico:0xf05d1, c:'#FFE9A8', d:'Someone offers a deal. It always costs something.', tag:'Legendary', opts:[], res:null },
-  champion:{ name:'Champion', ico:0xf18bc, c:'#FFE9A8', d:'The hardest fight on the road. Rare.', tag:'Legendary', opts:[], res:null },
-  quest:{ name:'Quest', ico:0xf0bc2, c:'#E8883A', d:'A job from an earlier scene. Its rune sits further up the road.', tag:'Up to 3 chapters', opts:[], res:null },
+  traveller:{ name:'Traveller', ico:0xf0b59, c:'#C4A04A', d:'Someone on the road. The longest conversations.', tag:'Up to 6 exchanges' },
+  cache:{ name:'Cache', ico:0xf0726, c:'#FFD700', d:'Something hidden. Worth checking for traps.', tag:'Often gold' },
+  ambush:{ name:'Ambush', ico:0xf0787, c:'#E04A3A', d:'A fight, told as story. Short and sharp.', tag:'Two exchanges' },
+  waystone:{ name:'Waystone', ico:0xf05e2, c:'#7FC98A', d:'A roadside shrine. A moment to recover.', tag:'Often healing' },
+  pedlar:{ name:'Pedlar', ico:0xf04dc, c:'#5FA8DC', d:'A trader with a pack full of odd things.', tag:'Buy & sell' },
+  fork:{ name:"Liar's Fork", ico:0xf04c1, c:'#7FC98A', d:'Two strangers, two roads, and one of them is lying.', tag:'A puzzle' },
 };
 const grid = $('runeGrid');
 [KINDS.traveller, KINDS.cache, KINDS.ambush].forEach((k, i) => {
@@ -852,7 +871,22 @@ once(grid, () => [...grid.children].forEach((el, i) => {
   setTimeout(() => el.classList.add('lit'), 700 + i * 140); setTimeout(() => el.classList.remove('lit'), 1500 + i * 140);
 }));
 
-/* ---------- phone demo: a street map with a real perspective divide ---------- */
+/* ---------- phone demo: run, the charge fills, two sides, pick one, choose ---------- */
+// What the hero plays, in turn: the two sides with their one line each, which side
+// the runner takes, the four choices that scene offers, which one, and what it gave.
+const OFFERS = [
+  { sides:[['cache','A strongbox half-buried under a bridge.'], ['traveller','A woman by a small fire, a pack of odd tools beside her.']], pick:1,
+    title:'The tinker by the fire', opts:['Share your fire, ask her name','Ask what is on the road ahead','Look at what she is selling','Nod and keep running'], choice:0,
+    res:[0xf0bc2,'Quest offered: The Tinker\'s Debt','#E8883A'] },
+  { sides:[['fork','Two old men on benches at a fork in the road, each staring down a different path.'], ['waystone','A cold spring bubbles beside a carved stone basin.']], pick:0,
+    title:'Two old men at a split', opts:['Ask the left man what the right man would say','Ask the right man if the left road is safe','Take the left road now','Take the right road now'], choice:0,
+    res:[0xf124f,'The right road was true · +20 gold','#FFD700'] },
+  { sides:[['ambush','Three shapes step out of the reeds ahead.'], ['pedlar','A pedlar with a heavy pack waves you over.']], pick:0,
+    title:'Bandits at the ford', opts:['Draw your sword','Shout a warning','Sprint past them','Throw your pack'], choice:1,
+    res:[0xf0538,'They scatter · −2 HP','#6BD46E'] },
+];
+const CHARGE = 400;
+
 const cv = $('map'), ctx = cv.getContext('2d');
 let W = 0, H = 0;
 function size() { const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
@@ -862,11 +896,13 @@ size(); addEventListener('resize', size);
 const G = 110;
 function rnd(i, j, s) { const x = Math.sin(i * 127.1 + j * 311.7 + s * 74.7) * 43758.5453; return x - Math.floor(x); }
 function node(i, j) { return { x: i * G + (rnd(i, j, 1) - .5) * 34, y: j * G + (rnd(i, j, 2) - .5) * 34 }; }
-const streets = [];
+const streets = [], parks = [];
 for (let i = -7; i <= 9; i++) for (let j = -7; j <= 9; j++) {
   if (rnd(i, j, 3) > .12) streets.push([node(i, j), node(i + 1, j), rnd(i, j, 5) > .82]);
   if (rnd(i, j, 4) > .12) streets.push([node(i, j), node(i, j + 1), rnd(i, j, 6) > .82]);
+  if (rnd(i, j, 8) > .86) parks.push([node(i, j), node(i + 1, j), node(i + 1, j + 1), node(i, j + 1)]);
 }
+const river = []; for (let y = -900; y <= 1100; y += 40) river.push({ x: -330 + Math.sin(y / 170) * 60, y });
 const corners = [[0,0],[0,-4],[3,-4],[3,-1],[5,-1],[5,2],[1,2],[1,4],[-2,4],[-2,0],[0,0]];
 const path = [];
 for (let c = 0; c < corners.length - 1; c++) {
@@ -887,38 +923,44 @@ function at(s) {
   const a = path[k - 1], b = path[k], t = (s - cum[k - 1]) / (cum[k] - cum[k - 1]);
   return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, dx: (b.x - a.x) / (cum[k] - cum[k - 1]), dy: (b.y - a.y) / (cum[k] - cum[k - 1]) };
 }
-// nine runes on the route, spread evenly round the loop, in an order that never repeats a kind back to back
-const ORDER = ['cache','traveller','ambush','waystone','pedlar'];
-const onRoute = ORDER.map((k, i) => [110 + i * (LOOP - 300) / ORDER.length, k]);
-// and plenty more out in the streets around it: midpoints of streets the route never touches
-const routeKey = new Set(path.map(q => Math.round(q.x) + ',' + Math.round(q.y)));
-const offStreet = streets.filter(([a, b], n) => !routeKey.has(Math.round(a.x) + ',' + Math.round(a.y)) &&
-  !routeKey.has(Math.round(b.x) + ',' + Math.round(b.y)) && rnd(n, 7, 9) > .94);
-let runes;
-function resetRunes() {
-  runes = onRoute.map(([s, k]) => { const p = at(s); return { x: p.x + 6, y: p.y - 6, s, kind: k, state: 'hidden', t: 0 }; })
-    .concat(offStreet.map(([a, b]) => ({ x:(a.x + b.x) / 2, y:(a.y + b.y) / 2, kind: null, state: 'hidden', t: 0 })));
-}
-resetRunes();
 
-let s = 0, dist = 0, heading = null, trail = [], last = performance.now(), phase = 'run', pt = 0, cur = null;
-const sheet = $('sheet'), opts = $('opts');
+// runes exist only where the runner took one: they drop where you stand
+let runes = [];
+let s = 0, dist = 0, charge = 0, heading = null, trail = [], last = performance.now(), phase = 'run', pt = 0, offerN = 0, cur = null;
+const sheet = $('sheet'), opts = $('opts'), ring = $('ring');
 
 function project(x, y, cam, d) {
+  // flat and heading-up, as the app opens a run (no tilt)
   const rx = x - cam.x, ry = y - cam.y;
   const f = rx * d.x + ry * d.y, r = rx * -d.y + ry * d.x;
-  const z = 1 + f * 0.0022;
-  if (z < 0.35) return null;
-  const S = 1.55;
-  return { x: W / 2 + r * S / z, y: H * .60 - f * S * .58 / z, z, f };
+  const S = .62;
+  return { x: W / 2 + r * S, y: H * .44 - f * S, z: 1, f };
 }
 function fmtTime(sec) { sec = Math.floor(sec); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
 
-function setSheetScene(k) {
-  $('kBadge').style.background = k.c; $('kIco').textContent = g(k.ico); $('kName').textContent = k.name;
+function setPeek(p) {
+  ring.style.setProperty('--p', (p * 100).toFixed(1) + '%'); ring.classList.toggle('full', p >= 1);
+  $('pk1').textContent = p >= 1 ? 'Two things wait' : 'Runes charge as you run';
+  $('pkS').textContent = p >= 1 ? 'Left or right' : 'Charging';
+  $('pk2').innerHTML = p >= 1 ? 'Ready' : `${Math.max(0, Math.round(CHARGE * (1 - p)))}<small> m</small>`;
+}
+function setSheetOffer(o) {
+  sheet.classList.add('offer');
+  $('kBadge').style.background = 'transparent'; $('kBadge').style.border = '2px solid #C4A04A'; $('kIco').style.color = '#C4A04A';
+  $('kIco').textContent = g(0xf0ae2); $('kName').textContent = 'Up ahead';
+  $('kState').textContent = 'Left or right'; $('wave').classList.remove('still');
+  opts.className = 'opts offer';
+  opts.innerHTML = o.sides.map(([k, line]) => { const m = KINDS[k];
+    return `<div class="side" style="--c:${m.c}"><div class="sOrb"><span class="mci">${g(m.ico)}</span></div><div class="sKind">${m.name}</div><div class="sLine">${line}</div></div>`; }).join('');
+}
+function setSheetScene(o) {
+  const k = KINDS[o.sides[o.pick][0]];
+  sheet.classList.remove('offer');
+  $('kBadge').style.background = 'transparent'; $('kBadge').style.border = `2px solid ${k.c}`; $('kIco').style.color = k.c;
+  $('kIco').textContent = g(k.ico); $('kName').textContent = o.title;
   $('kState').textContent = 'Narrating'; $('wave').classList.remove('still');
   opts.className = 'opts';
-  opts.innerHTML = k.opts.map((o, i) => `<div class="opt" data-n="${i + 1}">${o}</div>`).join('');
+  opts.innerHTML = o.opts.map((t, i) => `<div class="opt" data-n="${i + 1}">${t}</div>`).join('');
 }
 function setSheetWeaving() {
   $('kState').textContent = 'The fates are weaving…'; $('wave').classList.add('still');
@@ -927,27 +969,33 @@ function setSheetWeaving() {
 
 function step(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
-  if (!RM || phase !== 'run') {
-    if (phase === 'run') {
-      const nxt = runes.find(r => r.kind && r.state === 'hidden' && r.s > s - 5), gap = nxt ? nxt.s - s : 400;
-      const v = 38 + Math.min(110, Math.max(0, gap - 60) * .35); s += v * dt; dist += 34 * dt;
-      if (s > LOOP) { s -= LOOP; resetRunes(); trail = []; }
-      const next = runes.find(r => r.kind && r.state === 'hidden' && r.s > s - 5);
-      if (next && next.s - s < 34) { phase = 'found'; pt = 0; cur = next; next.state = 'found'; next.t = now; }
-    } else {
-      pt += dt;
-      const k = KINDS[cur.kind], choice = Math.round(cur.s) % 3;
-      if (phase === 'found' && pt > .9) { phase = 'scene'; setSheetScene(k); sheet.classList.add('open'); }
-      else if (phase === 'scene' && pt > 3.4) { phase = 'tap'; opts.children[choice].classList.add('tap'); opts.classList.add('dim'); }
-      else if (phase === 'tap' && pt > 4.1) { phase = 'weave'; setSheetWeaving(); }
-      else if (phase === 'weave' && pt > 5.1) {
-        phase = 'result'; sheet.classList.remove('open');
-        const rr = k.res[choice]; $('resIco').textContent = g(rr[0]); $('resIco').style.color = rr[2]; $('resTxt').textContent = rr[1];
-        $('result').classList.add('show'); cur.state = 'done'; cur.t = now;
-      }
-      else if (phase === 'result' && pt > 6.8) { $('result').classList.remove('show'); phase = 'run'; }
+  const o = OFFERS[offerN % OFFERS.length];
+  // the runner never stops: only the charge waits while a scene is open
+  if (!RM) { s += 40 * dt; dist += 72 * dt; }
+  if (phase === 'run') {
+    if (!RM) charge += 72 * dt; else charge = CHARGE * .62;
+    if (s > LOOP) { s -= LOOP; trail = []; }
+    setPeek(Math.min(1, charge / CHARGE));
+    if (!RM && charge >= CHARGE) { phase = 'buzz'; pt = 0; sheet.classList.add('buzz'); }
+  } else {
+    pt += dt;
+    if (phase === 'buzz' && pt > .75) { phase = 'offer'; sheet.classList.remove('buzz'); setSheetOffer(o); sheet.classList.add('open'); }
+    else if (phase === 'offer' && pt > 3.9) { phase = 'pick'; opts.children[o.pick].classList.add('tap'); opts.classList.add('dim'); }
+    else if (phase === 'pick' && pt > 4.6) {
+      phase = 'scene'; setSheetScene(o);
+      const p = at(s); runes.push({ x: p.x, y: p.y, kind: o.sides[o.pick][0], state: 'found', t: now });
     }
+    else if (phase === 'scene' && pt > 7.6) { phase = 'tap'; opts.children[o.choice].classList.add('tap'); opts.classList.add('dim'); }
+    else if (phase === 'tap' && pt > 8.3) { phase = 'weave'; setSheetWeaving(); }
+    else if (phase === 'weave' && pt > 9.3) {
+      phase = 'result'; sheet.classList.remove('open');
+      $('resIco').textContent = g(o.res[0]); $('resIco').style.color = o.res[2]; $('resTxt').textContent = o.res[1];
+      $('result').classList.add('show'); const r = runes[runes.length - 1]; r.state = 'done'; r.t = now;
+      charge = 0; setPeek(0);
+    }
+    else if (phase === 'result' && pt > 11) { $('result').classList.remove('show'); phase = 'run'; offerN++; }
   }
+  runes = runes.filter(r => r.state !== 'done' || now - r.t < 6000);
   const p = at(s);
   const want = Math.atan2(p.dy, p.dx);
   if (heading === null) heading = want;
@@ -957,108 +1005,61 @@ function step(now) {
   if (!trail.length || Math.hypot(trail[trail.length - 1].x - p.x, trail[trail.length - 1].y - p.y) > 8) trail.push({ x: p.x, y: p.y });
   if (trail.length > 260) trail.shift();
   draw(p, d, now);
-
   $('dDist').textContent = (dist / 1000).toFixed(2);
   $('dTime').textContent = fmtTime(dist * .332);
   const pace = 332 + Math.sin(now / 3000) * 6; $('dPace').textContent = Math.floor(pace / 60) + ':' + String(Math.floor(pace % 60)).padStart(2, '0');
-  if (phase === 'run') {
-    const nx = runes.filter(r => r.state === 'hidden').map(r => Math.hypot(r.x - p.x, r.y - p.y)).sort((a, b) => a - b)[0];
-    $('pkIco').textContent = g(0xf0352); $('pkIco').style.color = '#C4A04A';
-    $('pk1').textContent = 'Nearest rune'; $('pk2').textContent = nx ? Math.round(nx) + ' m' : '—';
-  } else if (phase === 'found') {
-    const k = KINDS[cur.kind]; $('pkIco').textContent = g(k.ico); $('pkIco').style.color = k.c;
-    $('pk1').textContent = k.name + ' · in reach'; $('pk2').textContent = 'Tap';
-  }
   requestAnimationFrame(step);
 }
 
 function draw(cam, d, now) {
   ctx.clearRect(0, 0, W, H);
-  const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#140c06'); bg.addColorStop(1, '#1f150c');
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  ctx.lineCap = 'round';
+  ctx.fillStyle = '#17100a'; ctx.fillRect(0, 0, W, H);
+  // parks and the river under the streets, as the app's map draws them
+  ctx.fillStyle = '#1c2717';
+  for (const q of parks) { const P = q.map(n => project(n.x, n.y, cam, d)); ctx.beginPath(); P.forEach((v, i) => i ? ctx.lineTo(v.x, v.y) : ctx.moveTo(v.x, v.y)); ctx.closePath(); ctx.fill(); }
+  ctx.strokeStyle = '#1f3a52'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); river.forEach((n, i) => { const P = project(n.x, n.y, cam, d); i ? ctx.lineTo(P.x, P.y) : ctx.moveTo(P.x, P.y); }); ctx.stroke();
   for (const [a, b, major] of streets) {
     const A = project(a.x, a.y, cam, d), B = project(b.x, b.y, cam, d);
-    if (!A || !B) continue;
-    const fog = Math.max(0, Math.min(1, 1 - ((A.f + B.f) / 2 - 420) / 560));
-    if (fog <= 0) continue;
-    ctx.globalAlpha = fog;
-    ctx.strokeStyle = major ? '#4a3a28' : '#342617';
-    ctx.lineWidth = (major ? 7 : 4.5) / ((A.z + B.z) / 2);
+    ctx.strokeStyle = major ? '#5a5045' : '#3a3128';
+    ctx.lineWidth = major ? 6 : 2.6;
     ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
   }
-  ctx.globalAlpha = 1;
-  ctx.strokeStyle = 'rgba(196,160,74,.85)'; ctx.lineWidth = 3; ctx.lineJoin = 'round';
-  ctx.beginPath(); let open = false;
-  for (const q of trail.concat([cam])) { const P = project(q.x, q.y, cam, d); if (!P) { open = false; continue; } open ? ctx.lineTo(P.x, P.y) : ctx.moveTo(P.x, P.y); open = true; }
+  ctx.strokeStyle = 'rgba(196,160,74,.9)'; ctx.lineWidth = 3;
+  ctx.beginPath(); trail.concat([cam]).forEach((q, i) => { const P = project(q.x, q.y, cam, d); i ? ctx.lineTo(P.x, P.y) : ctx.moveTo(P.x, P.y); });
   ctx.stroke();
-  const drawn = runes.map(r => ({ r, P: project(r.x, r.y, cam, d) })).filter(o => o.P && o.P.f < 950).sort((a, b) => b.P.f - a.P.f);
-  for (const { r, P } of drawn) {
-    const sc = Math.min(1.5, 1 / P.z), fog = Math.max(0, Math.min(1, 1 - (P.f - 450) / 480));
-    const age = (now - r.t) / 1000;
-    let alpha = fog;
-    if (r.state === 'done') alpha *= Math.max(0, 1 - age / 1.2);
+  for (const r of runes) {
+    const P = project(r.x, r.y, cam, d), k = KINDS[r.kind], age = (now - r.t) / 1000;
+    let alpha = r.state === 'done' ? Math.max(0, 1 - age / 5) : 1;
     if (alpha <= 0) continue;
-    ctx.globalAlpha = alpha;
-    const R = 13 * sc, y = P.y - R - 4 * sc;
-    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(P.x, P.y, R * .8, R * .3, 0, 0, 7); ctx.fill();
-    if (r.state === 'hidden') {
-      const br = 1 + Math.sin(now / 500 + r.x) * .06;
-      ctx.fillStyle = '#1e150d'; ctx.beginPath(); ctx.arc(P.x, y, R * br, 0, 7); ctx.fill();
-      ctx.setLineDash([4 * sc, 3 * sc]); ctx.strokeStyle = '#C4A04A'; ctx.lineWidth = 2 * sc;
-      ctx.beginPath(); ctx.arc(P.x, y, R * br, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = '#C4A04A'; ctx.font = `700 ${12 * sc}px Cinzel, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('?', P.x, y + 1);
-    } else {
-      const k = KINDS[r.kind];
-      if (r.state === 'found') for (let n = 0; n < 2; n++) {
-        const t = ((age + n * .6) % 1.2) / 1.2;
-        ctx.globalAlpha = alpha * (1 - t); ctx.strokeStyle = k.c; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(P.x, y, R + t * 30 * sc, 0, 7); ctx.stroke();
-      }
-      ctx.globalAlpha = alpha;
-      const pop = r.state === 'found' ? Math.min(1, age * 4) : 1;
-      const RR = R * (1 + .25 * pop);
-      ctx.fillStyle = k.c; ctx.beginPath(); ctx.arc(P.x, y - 3 * pop, RR, 0, 7); ctx.fill();
-      ctx.fillStyle = '#1a1008'; ctx.font = `${RR * 1.1}px MCI`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(g(k.ico), P.x, y - 3 * pop + 1);
+    const R = 13, y = P.y - R - 4;
+    if (r.state === 'found') for (let n = 0; n < 2; n++) {
+      const t = ((age + n * .6) % 1.2) / 1.2;
+      ctx.globalAlpha = alpha * (1 - t); ctx.strokeStyle = k.c; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(P.x, y, R + t * 30, 0, 7); ctx.stroke();
     }
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(P.x, P.y, R * .8, R * .3, 0, 0, 7); ctx.fill();
+    const pop = r.state === 'found' ? Math.min(1, age * 4) : 1, RR = R * (1 + .25 * pop);
+    ctx.fillStyle = '#1a1008'; ctx.strokeStyle = k.c; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(P.x, y - 3 * pop, RR, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = k.c; ctx.font = `${RR * 1.05}px MCI`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(g(k.ico), P.x, y - 3 * pop + 1);
   }
   ctx.globalAlpha = 1;
   const me = project(cam.x, cam.y, cam, d);
   ctx.fillStyle = 'rgba(196,160,74,.18)'; ctx.beginPath(); ctx.arc(me.x, me.y, 16 + Math.sin(now / 400) * 2, 0, 7); ctx.fill();
-  ctx.fillStyle = '#C4A04A'; ctx.beginPath(); ctx.moveTo(me.x, me.y - 12); ctx.lineTo(me.x + 8, me.y + 7); ctx.lineTo(me.x, me.y + 3); ctx.lineTo(me.x - 8, me.y + 7); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#C4A04A'; ctx.beginPath(); ctx.arc(me.x, me.y, 8, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#E8DCC8'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#C4A04A'; ctx.beginPath(); ctx.moveTo(me.x, me.y - 19); ctx.lineTo(me.x + 5, me.y - 11); ctx.lineTo(me.x - 5, me.y - 11); ctx.closePath(); ctx.fill();
 }
 document.fonts.load('16px MCI').finally(() => requestAnimationFrame(t => { last = t; step(t); }));
 
-/* ---------- combat widget ---------- */
-let foeHp = 14, rolling = false;
-const d20 = $('d20'), d20v = $('d20v'), math = $('math'), log = $('log');
-function roll(n) { return 1 + Math.floor(Math.random() * n); }
-function attack() {
-  if (rolling || foeHp <= 0) return; rolling = true; d20.classList.add('spin');
-  const r = roll(20);
-  const tick = setInterval(() => d20v.textContent = roll(20), 55);
-  setTimeout(() => {
-    clearInterval(tick); d20.classList.remove('spin'); d20v.textContent = r;
-    const tot = r + 5, crit = r === 20, hit = crit || (r !== 1 && tot >= 13);
-    let line = `<b>${r}</b> + 3 STR + 2 prof = <b>${tot}</b> vs AC 13 → `;
-    if (hit) {
-      const a = roll(8), b = crit ? roll(8) : 0, dmg = a + b + 3;
-      line += crit ? `<span class="critT">Critical</span><br>${a} + ${b} (doubled dice) + 3 = <b>${dmg} damage</b>`
-                   : `<span class="hitT">Hit</span><br>1d8 → ${a} + 3 = <b>${dmg} damage</b>`;
-      foeHp = Math.max(0, foeHp - dmg);
-      $('foeAv').classList.remove('hit'); void $('foeAv').offsetWidth; $('foeAv').classList.add('hit');
-    } else line += `<span class="missT">Miss</span><br>The scout steps aside.`;
-    math.innerHTML = line;
-    $('foeHp').style.width = (foeHp / 14 * 100) + '%'; $('foeHpTxt').textContent = foeHp;
-    log.textContent = foeHp <= 0 ? 'Victory. The narrator takes it from here.' : 'Rolled on the phone. Nothing sent to the AI yet.';
-    rolling = false;
-  }, RM ? 0 : 750);
-}
-$('atk').onclick = attack;
-$('rst').onclick = () => { foeHp = 14; $('foeHp').style.width = '100%'; $('foeHpTxt').textContent = 14; math.innerHTML = 'Longsword · 1d8 slashing<br>+3 STR · +2 proficiency'; d20v.textContent = 20; log.textContent = 'Tap attack.'; };
-once(d20, () => setTimeout(attack, 700), .6);
+/* ---------- the saga: its bar fills to tonight's part ---------- */
+once($('saga'), () => {
+  const bars = [...$('sagaBar').children];
+  bars.slice(0, 2).forEach((b, i) => setTimeout(() => b.classList.add('on'), RM ? 0 : 400 + i * 350));
+}, .5);
 
 /* ---------- the example place: the four corners light in turn, in step with the list ---------- */
 const tiles = [...$('tiles').children], cornerLis = [...document.querySelectorAll('.cornerList li')];
@@ -1084,7 +1085,7 @@ const RUNS = [
            [.92,'cache','A satchel in the reeds',2,'Grab it and run',{ item:['Iron Ring','#6BD46E'] }]] },
   { day:'Thu 18 Sep', short:'18 Sep', month:'September', type:'trial', km:3.1, secs:968, careerAfter:36.4, seed:2,
     corners:[[0,0],[3,0],[3,2],[0,2],[0,0]], splits:[309,314,312], trial:{ name:'The Mill Loop', limit:1020, gold:40 }, found:[] },
-  { day:'Mon 15 Sep', short:'15 Sep', month:'September', type:'travel', km:7.8, secs:2769, careerAfter:33.3, seed:3,
+  { day:'Mon 15 Sep', short:'15 Sep', month:'September', type:'explore', km:7.8, secs:2769, careerAfter:33.3, seed:3,
     corners:[[0,0],[1,0],[1,-2],[3,-2],[3,-4],[6,-4],[6,-6],[8,-6]], splits:[352,360,348,371,355,349,362],
     found:[[.08,'waystone','A cairn at the crossing',2,'Read the carving',{ note:'A rune marked ahead' }],
            [.22,'ambush','Wolves on the ridge road',2,'Throw your pack and run',{ gold:-10, note:'Escaped' }],
