@@ -216,10 +216,10 @@ section + section { border-top:1px solid var(--line-q); }
 .rune .orb { width:46px; height:46px; border-radius:23px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
   font-size:22px; border:2px dashed var(--line-s); color:transparent; position:relative; transition:all .35s ease; }
 .rune .orb::after { content:"?"; position:absolute; font-family:var(--display); color:var(--muted); font-size:18px; font-weight:700; transition:opacity .2s; }
-.rune:hover .orb, .rune.lit .orb { background:var(--c); border:2px solid var(--c); color:#1a1008; box-shadow:0 0 0 6px color-mix(in srgb, var(--c) 18%, transparent); }
+.rune:hover .orb, .rune.lit .orb { background:var(--c); border:2px solid var(--c); color:#fff; box-shadow:0 0 0 6px color-mix(in srgb, var(--c) 18%, transparent); }
 .rune:hover .orb::after, .rune.lit .orb::after { opacity:0; }
 .rune b { display:block; color:var(--parch); font-family:var(--display); font-size:.95rem; letter-spacing:.1em; text-transform:uppercase; margin-bottom:3px; }
-.rune span { color:var(--muted); font-size:.92rem; line-height:1.5; display:block; }
+.rune b + span { color:var(--muted); font-size:.92rem; line-height:1.5; display:block; }
 .more { margin-top:14px; background:var(--surf-low); border:1px dashed var(--line); border-radius:14px; padding:22px 24px;
   display:flex; align-items:center; gap:28px; flex-wrap:wrap; }
 .more b { display:block; color:var(--parch); font-family:var(--display); font-size:.95rem; letter-spacing:.1em; text-transform:uppercase; margin-bottom:3px; }
@@ -612,6 +612,9 @@ footer .brand svg { width:22px; height:22px; }
   .end { padding:72px 0 64px; }
   .bigMark { width:88px; height:88px; margin-bottom:22px; }
   .plan { padding:24px 22px; }
+  .more { padding:20px 18px; gap:16px; }
+  .moreOrbs { gap:7px; flex-wrap:nowrap; }
+  .moreOrbs i { width:32px; height:32px; border-radius:16px; font-size:13px; }
   /* stacked, the Character tab needs no more height than its four rows */
   #character .actPhones > .phone:first-child { height:560px; }
 }
