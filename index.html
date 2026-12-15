@@ -127,6 +127,57 @@ nav .wrap { display:flex; align-items:center; gap:14px; height:66px; }
 .replay { margin-left:auto; width:32px; height:32px; border-radius:16px; border:1px solid #5a4a3a;
   display:flex; align-items:center; justify-content:center; color:#C4A04A; font-size:17px; }
 .opts { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.opts button { font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.opts.wait .opt, .opts.wait .side { animation:tapMe 1.6s ease-in-out infinite; }
+.opts.wait > :nth-child(2) { animation-delay:.2s; } .opts.wait > :nth-child(3) { animation-delay:.4s; } .opts.wait > :nth-child(4) { animation-delay:.6s; }
+@keyframes tapMe { 0%,100% { border-color:#a8843c; box-shadow:none; } 50% { border-color:#E8C46A; box-shadow:0 0 0 3px rgba(232,196,106,.18); } }
+.opt:hover, .side:hover { border-color:#E8C46A; }
+/* "this phone can be played": the tutorial's spotlight inside it */
+.spotDim { position:absolute; inset:0; z-index:4; background:rgba(8,5,2,.62); opacity:0; pointer-events:none; transition:opacity .35s; }
+.spotDim.on { opacity:1; }
+.opts.spot { position:relative; z-index:6; border-radius:18px; animation:spotRing 1.6s ease-in-out infinite; }
+@keyframes spotRing { 0%,100% { box-shadow:0 0 0 2px #C4A04A, 0 0 0 7px rgba(196,160,74,.18); } 50% { box-shadow:0 0 0 2px rgba(196,160,74,.45), 0 0 0 12px rgba(196,160,74,.05); } }
+.opts.spot.wait .opt, .opts.spot.wait .side { animation:none; }
+.spotBub { position:absolute; left:14px; right:14px; top:84px; z-index:8; background:#2a1f14; border:1px solid #C4A04A; border-radius:14px;
+  padding:11px 13px 12px; font-family:var(--app); box-shadow:0 8px 20px rgba(0,0,0,.5);
+  opacity:0; transform:translateY(-6px); transition:opacity .3s, transform .3s; pointer-events:none; }
+.spotBub.on { opacity:1; transform:none; }
+.spotBub::after { content:""; position:absolute; left:50%; bottom:-7px; width:12px; height:12px; margin-left:-6px; background:#2a1f14;
+  border-right:1px solid #C4A04A; border-bottom:1px solid #C4A04A; transform:rotate(45deg); }
+.sbK { display:flex; align-items:center; color:#C4A04A; font-size:8.5px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; }
+.sbK > span:first-child { flex:1; }
+.sbDots { display:flex; gap:3px; } .sbDots i { width:5px; height:5px; border-radius:3px; background:#5a4a3a; transition:all .3s; }
+.sbDots i.on { width:12px; background:#C4A04A; }
+.sbT2 { color:#F4EAD8; font-size:14px; font-weight:700; margin-top:4px; }
+.sbX { color:#d8ccb6; font-size:11.5px; line-height:1.4; margin-top:3px; }
+.side { position:relative; }
+.spotHand { position:absolute; z-index:8; left:50%; bottom:8px; margin-left:-14px; font-size:30px; color:#F4EAD8; filter:drop-shadow(0 2px 4px rgba(0,0,0,.7));
+  opacity:0; pointer-events:none; transition:opacity .3s; }
+.spotHand.on { opacity:1; animation:handTap 1.3s ease-in-out infinite; }
+@keyframes handTap { 0%,100% { transform:translateY(8px) scale(1); } 45% { transform:translateY(0) scale(.92); } 55% { transform:translateY(0) scale(.92); } }
+
+/* the app's "found" card, dropped over the top of the screen */
+.inote { position:absolute; left:9px; right:9px; top:30px; z-index:9; border-radius:16px; overflow:hidden; font-family:var(--app);
+  background:linear-gradient(105deg, color-mix(in srgb, var(--rc) 22%, transparent), transparent 55%), #1c140c;
+  box-shadow:0 12px 30px rgba(0,0,0,.7); transform:translateY(-150%); transition:transform .45s cubic-bezier(.2,1.2,.4,1); pointer-events:none; }
+.inote.show { transform:none; }
+.inote.glow { box-shadow:0 12px 30px rgba(0,0,0,.7), 0 0 0 1.5px var(--rc), 0 0 18px color-mix(in srgb, var(--rc) 55%, transparent); animation:inGlow 1.1s ease-in-out infinite alternate; }
+@keyframes inGlow { to { box-shadow:0 12px 30px rgba(0,0,0,.7), 0 0 0 1.5px var(--rc), 0 0 4px color-mix(in srgb, var(--rc) 30%, transparent); } }
+.inBody { display:flex; align-items:center; gap:11px; padding:11px 12px 9px; }
+.inBox { position:relative; width:46px; height:46px; flex-shrink:0; border-radius:12px; border:1.5px solid var(--rc); background:#1e150d;
+  box-shadow:0 0 10px color-mix(in srgb, var(--rc) 45%, transparent); display:flex; align-items:center; justify-content:center; color:var(--rc); font-size:23px; }
+.inBox i { position:absolute; right:3px; bottom:1px; font-style:normal; font-size:8.5px; font-weight:800; color:#E8DCC8; }
+.inTxt { min-width:0; }
+.inLab { font-size:8px; font-weight:800; letter-spacing:1.3px; color:var(--rc); }
+.inLab span { color:#8B7355; } .inLab .mci { font-size:9px; }
+.inName { font-size:14.5px; font-weight:800; color:var(--rc); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.inMeta { font-size:10px; color:#a08e75; margin-top:1px; } .inMeta b { color:var(--rc); }
+.inFoot { display:flex; gap:6px; align-items:center; padding:8px 12px 10px; border-top:1px solid rgba(255,235,200,.06); background:rgba(0,0,0,.18);
+  font-size:10.5px; line-height:1.35; color:#d8ccb6; }
+.inFoot .mci { color:var(--rc); font-size:12px; }
+.inTime { position:absolute; left:0; bottom:0; height:2.5px; width:100%; background:var(--rc); opacity:.85; transform-origin:left; }
+.inote.show .inTime { animation:inTime 3.4s linear forwards; }
+@keyframes inTime { to { transform:scaleX(0); } }
 .opt { background:#3a2b1a; border:1.5px solid #a8843c; border-radius:14px; height:78px; padding:10px;
   display:flex; align-items:center; justify-content:center; text-align:center; color:#E8DCC8; font-size:12.5px; font-weight:700; line-height:1.25;
   transition:background .2s, border-color .2s, transform .2s, opacity .3s; position:relative; }
@@ -178,6 +229,9 @@ nav .wrap { display:flex; align-items:center; gap:14px; height:66px; }
 .sheet.offer .pill { display:none; }
 .sheet .peek { transition:opacity .2s; } .sheet.open .peek { display:none; } .sheet.open .sheetBody { padding-top:12px; }
 @media (max-width:400px) { .phone { transform:scale(.9); margin:-30px 0; } }
+/* on a phone the demo is scaled to fit one screen, title to "Learn more" (--ps set in the script) */
+@media (max-width:900px) { #demo .phone { transform:scale(var(--ps,1)); transform-origin:top center;
+  margin:0 0 calc((var(--ps,1) - 1) * 660px); } }
 @media (max-width:600px) { .phoneWrap::before { width:100%; } }
 
 /* sections: B's skeleton, A's heads */
@@ -539,6 +593,36 @@ details p { padding:0 0 22px; margin:0; color:var(--muted); }
 .bigMark { width:120px; height:120px; margin:0 auto 30px; display:block; }
 /* the waitlist form */
 .join { max-width:540px; scroll-margin-top:110px; }
+.endJoin:empty { display:none; }
+/* on a phone the hero is three screens: the intro with the logo, the demo, the waitlist */
+.heroLogo, .introCue, .introShort, .demoHead, .cueRow { display:none; }
+@media (max-width:900px) {
+  .heroCopy { display:contents; }
+  .intro { order:0; min-height:calc(100svh - 58px); display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; padding:12px 0 24px; }
+  .heroLogo { display:block; width:108px; height:108px; margin-bottom:28px; }
+  /* the first screen says only what it is: the long explanation is what the demo shows */
+  .intro .eyebrow, .intro .lede { display:none; }
+  .introShort { display:block; margin:0 auto 34px; max-width:26ch; font-size:1.12rem; line-height:1.5; color:var(--muted); }
+  .introCue { display:inline-flex; flex-direction:column; align-items:center; gap:2px; color:#C4A04A; font-family:var(--app);
+    font-size:12px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; text-decoration:none; }
+  .introCue .mci { font-size:26px; animation:cue 1.6s ease-in-out infinite; }
+  @keyframes cue { 0%,100% { transform:translateY(0); opacity:.7; } 50% { transform:translateY(6px); opacity:1; } }
+  /* the demo: one screen, its title on top, the way on underneath */
+  #demo { order:1; flex-direction:column; align-items:center; scroll-margin-top:58px; padding-top:14px; }
+  .demoHead { display:block; text-align:center; margin-bottom:12px; }
+  .demoHead h2 { margin:0 0 2px; font-size:1.6rem; }
+  .demoHead p { margin:0 auto; color:var(--muted); font-size:.95rem; }
+  .moreCue { margin-top:14px; }
+  .cueRow { display:block; text-align:center; margin-top:44px; }
+  #how { scroll-margin-top:58px; }
+  /* the waitlist, at the bottom */
+  .endBtn { display:none; }
+  .end .join { margin:6px auto 0; width:100%; text-align:left; }
+  .end .joinT { display:none; }  /* the closing line above already says it is coming to Google Play */
+  .end { scroll-margin-top:58px; }
+  .hero { padding-top:0; }
+}
 .joinT { font-family:var(--app); font-size:13px; font-weight:700; letter-spacing:.4px; color:var(--parch); margin-bottom:10px; }
 .wl { display:flex; gap:10px; }
 .wl input { flex:1; min-width:0; font-family:var(--app); font-size:16px; color:var(--parch);
@@ -649,9 +733,14 @@ footer .brand svg { width:22px; height:22px; }
 <div class="wrap" id="top">
   <header class="hero">
     <div class="heroCopy">
+      <div class="intro">
+      <svg class="heroLogo" aria-hidden="true"><use href="#mark"/></svg>
       <div class="eyebrow rv">A running game for your earbuds</div>
       <h1 class="rv d1">Every 400 metres,<br><em>two things wait.</em></h1>
       <p class="lede rv d2">RuneRun is a fantasy adventure you play while you run. Running fills the charge. When it is full, the phone buzzes and a narrator tells you <strong>what waits on your left and on your right</strong>. Pick one, and the scene plays in your earbuds. Tap one of four choices, and the story answers.</p>
+      <p class="introShort rv d2">A fantasy adventure in your earbuds, while you run.</p>
+      <a class="introCue" href="#demo"><span>Play a scene</span><span class="mci">&#xf0140;</span></a>
+      </div>
       <div class="join rv d3" id="join">
         <div class="joinT" id="wlHead">Coming to Google Play. Leave your email and we'll tell you the day it's out.</div>
         <form class="wl" id="wl" novalidate>
@@ -672,13 +761,19 @@ footer .brand svg { width:22px; height:22px; }
       </div>
     </div>
 
-    <div class="phoneWrap rv d2">
+    <div class="phoneWrap rv d2" id="demo">
+      <div class="demoHead"><h2>Play a scene</h2><p>Tap a side, then choose what you do.</p></div>
       <div class="phone" role="img" aria-label="The RuneRun run screen: running fills the charge, two scenes are offered left and right, the runner picks one and chooses from four options">
         <div class="screen">
           <canvas id="map"></canvas>
           <div class="statusTop"><div class="appTop"><span class="mci">&#xf0787;</span><div><b>Adventure</b><small>The Rusty Flagon</small></div></div></div>
           <div class="notch"></div>
           <div class="result" id="result"><span class="mci" id="resIco"></span><span id="resTxt"></span></div>
+          <div class="inote" id="inote" aria-live="polite"></div>
+          <div class="spotDim" id="spotDim"></div>
+          <div class="spotBub" id="spotBub"><div class="sbK"><span id="sbK">Try it</span><span class="sbDots" id="sbDots"><i></i><i></i></span></div>
+            <div class="sbT2" id="sbT"></div><div class="sbX" id="sbX"></div></div>
+          <span class="mci spotHand" id="spotHand">&#xf0a55;</span>
           <div class="sheet" id="sheet">
             <div class="grip"></div>
             <div class="peek"><span class="ring" id="ring"><span class="mci">&#xf0ae2;</span></span><div class="pkT"><span class="pk1" id="pk1">Runes charge as you run</span><span class="pkS" id="pkS">Charging</span></div><span class="pk2" id="pk2">400<small> m</small></span></div>
@@ -701,6 +796,7 @@ footer .brand svg { width:22px; height:22px; }
           </div>
         </div>
       </div>
+      <a class="introCue moreCue" href="#how"><span>Learn more</span><span class="mci">&#xf0140;</span></a>
     </div>
   </header>
   <hr class="rule">
@@ -1079,6 +1175,7 @@ footer .brand svg { width:22px; height:22px; }
       <details class="rv"><summary>Which phones does it run on?</summary><div class="ans"><p>RuneRun is coming to Android first.</p></div></details>
       <details class="rv"><summary>What counts as one of my four free runs?</summary><div class="ans"><p>Any run you start and save. The count resets on the first of each month.</p></div></details>
     </div>
+    <div class="cueRow"><a class="introCue" href="#join"><span>Join the waitlist</span><span class="mci">&#xf0140;</span></a></div>
   </div>
 </section>
 
@@ -1087,7 +1184,8 @@ footer .brand svg { width:22px; height:22px; }
     <svg class="bigMark rv" aria-hidden="true"><use href="#mark"/></svg>
     <h2 class="rv">Your next run is an adventure.</h2>
     <p class="lede rv d1">RuneRun is coming to Google Play. Your first four runs every month are free. Earbuds recommended.</p>
-    <a class="btn rv d2" href="#join"><span class="mci">&#xf009e;</span>Join the waitlist</a>
+    <a class="btn rv d2 endBtn" href="#join"><span class="mci">&#xf009e;</span>Join the waitlist</a>
+    <div class="endJoin" id="endJoin"></div>
   </div>
 </div>
 
@@ -1101,6 +1199,30 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const g = cp => String.fromCodePoint(cp);
 const $ = id => document.getElementById(id);
 const once = (el, fn, threshold = .4) => new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); fn(); } }, { threshold }).observe(el);
+
+/* ---------- where the waitlist sits: in the hero on a wide screen, at the bottom on a phone ---------- */
+{
+  const join = $('join'), hero = join.parentElement, end = $('endJoin'), mq = matchMedia('(max-width:900px)');
+  const place = () => (mq.matches ? end : hero).appendChild(join);
+  place(); mq.addEventListener('change', place);
+}
+/* the demo on a phone: shrink the phone until title, phone and "Learn more" fit under the bar */
+{ const demo = $('demo'), ph = demo.querySelector('.phone'), mq = matchMedia('(max-width:900px)');
+  const fit = () => { if (!mq.matches) { ph.style.removeProperty('--ps'); return; }
+    const head = demo.querySelector('.demoHead'), cue = demo.querySelector('.moreCue');
+    const outer = el => { const c = getComputedStyle(el); return el.offsetHeight + parseFloat(c.marginTop) + parseFloat(c.marginBottom); };
+    const other = parseFloat(getComputedStyle(demo).paddingTop) + outer(head) + outer(cue) + 10;
+    const avail = innerHeight - $('nav').offsetHeight - 12 - other;
+    ph.style.setProperty('--ps', Math.max(.68, Math.min(1, avail / 660)).toFixed(3)); };
+  fit(); addEventListener('resize', fit); }
+
+/* ---------- the arrows: glide to the next part, stopping just under the sticky bar ---------- */
+document.querySelectorAll('.introCue').forEach(a => a.addEventListener('click', e => {
+  const t = document.getElementById(a.hash.slice(1)); if (!t) return;
+  e.preventDefault();
+  let y = 0; for (let el = t; el; el = el.offsetParent) y += el.offsetTop;  /* layout position: the fade-in's shift does not count */
+  scrollTo({ top: y - $('nav').offsetHeight - 12, behavior: RM ? 'auto' : 'smooth' });
+}));
 
 /* ---------- the waitlist (Supabase prod, `waitlist` Edge Function) ---------- */
 {
@@ -1192,23 +1314,46 @@ once(grid, () => [...grid.children].forEach((el, i) => {
 /* ---------- phone demo: run, the charge fills, two sides, pick one, choose ---------- */
 // What the hero plays, in turn: the two sides with their one line each, which side
 // the runner takes, the four choices that scene offers, which one, and what it gave.
+// Each offer has two sides; each side is a whole scene with four choices, and each
+// choice its own outcome: gold, HP, nothing, or an item (the app's "found" card).
+// `auto` is what the desktop demo picks when nobody taps.
+const IT = {
+  ring:    { name:'Iron Ring', rarity:'uncommon', kind:'Accessory', lv:9, ico:0xf07eb, effect:'Shrug off the first trick a stranger plays on you.' },
+  compass: { name:"Tinker's Compass", rarity:'rare', kind:'For the belt', lv:14, ico:0xf018c, effect:'Find the way out when a road splits or you are lost.' },
+  draught: { name:'Healing Draught', rarity:'common', kind:'For the belt', lv:4, ico:0xf1130, effect:'Drink it when a fight goes badly to get back on your feet.' },
+  charm:   { name:'Waystone Charm', rarity:'rare', kind:'Accessory', lv:16, ico:0xf0f0b, effect:'Rest is kinder to you: every shrine and spring heals a little more.' },
+  sword:   { name:"Bandit's Shortsword", rarity:'uncommon', kind:'Weapon', lv:11, ico:0xf04e5, effect:'Strike first when someone steps out of hiding.' },
+  map:     { name:'Glowing Map Fragment', rarity:'epic', kind:'For the belt', lv:22, ico:0xf0a01, effect:'Unfold it at a fork and the true road shows faintly.' },
+};
 const OFFERS = [
-  { sides:[['cache','A strongbox half-buried under a bridge.'], ['traveller','A woman by a small fire, a pack of odd tools beside her.']], pick:1,
-    title:'The tinker by the fire', opts:['Share your fire, ask her name','Ask what is on the road ahead','Look at what she is selling','Nod and keep running'], choice:0,
-    res:[0xf0bc2,'Quest offered: The Tinker\'s Debt','#E8883A'] },
-  { sides:[['fork','Two old men on benches at a fork in the road, each staring down a different path.'], ['waystone','A cold spring bubbles beside a carved stone basin.']], pick:0,
-    title:'Two old men at a split', opts:['Ask the left man what the right man would say','Ask the right man if the left road is safe','Take the left road now','Take the right road now'], choice:0,
-    res:[0xf124f,'The right road was true · +20 gold','#FFD700'] },
-  { sides:[['ambush','Three shapes step out of the reeds ahead.'], ['pedlar','A pedlar with a heavy pack waves you over.']], pick:0,
-    title:'Bandits at the ford', opts:['Draw your sword','Shout a warning','Sprint past them','Throw your pack'], choice:1,
-    res:[0xf0538,'They scatter · −2 HP','#6BD46E'] },
+  { auto:[1, 0], sides:[
+    { k:'cache', line:'A strongbox half-buried under a bridge.', title:'The strongbox under the bridge',
+      opts:[['Check it for traps first', { item:'ring' }], ['Pry the lid open', { gold:24 }], ['Smash the lock with a rock', { gold:18, hp:-2 }], ['Leave it and run on', { txt:'You run on' }]] },
+    { k:'traveller', line:'A woman by a small fire, a pack of odd tools beside her.', title:'The tinker by the fire',
+      opts:[['Share your fire, ask her name', { item:'compass' }], ['Ask what is on the road ahead', { txt:'She warns you of bandits', ico:0xf0bc2 }], ['Look at what she is selling', { item:'draught' }], ['Nod and keep running', { txt:'You run on' }]] },
+  ] },
+  { auto:[0, 0], sides:[
+    { k:'fork', line:'Two old men on benches at a fork in the road, each staring down a different path.', title:'Two old men at a split',
+      opts:[['Ask the left man what the right man would say', { gold:20, txt:'The right road was true' }], ['Ask the right man if the left road is safe', { hp:-3, txt:'He lied' }], ['Take the left road now', { hp:-2, txt:'A dead end' }], ['Take the right road now', { gold:20, txt:'Lucky guess' }]] },
+    { k:'waystone', line:'A cold spring bubbles beside a carved stone basin.', title:'The spring by the stone',
+      opts:[['Drink from the basin', { hp:6 }], ['Read the carving', { item:'charm' }], ['Fill your flask', { item:'draught' }], ['Keep running', { txt:'You run on' }]] },
+  ] },
+  { auto:[1, 0], sides:[
+    { k:'ambush', line:'Three shapes step out of the reeds ahead.', title:'Bandits at the ford',
+      opts:[['Draw your sword', { item:'sword' }], ['Shout a warning', { hp:-2, txt:'They scatter' }], ['Sprint past them', { txt:'You get away clean' }], ['Throw them your purse', { gold:-10 }]] },
+    { k:'pedlar', line:'A pedlar with a heavy pack waves you over.', title:"The pedlar's pack",
+      opts:[['Ask what is rare today', { item:'map' }], ['Sell him your ore', { gold:11 }], ['Haggle over a cap', { gold:-8, txt:'A leather cap, cheap' }], ['Wave and run on', { txt:'You run on' }]] },
+  ] },
 ];
+const RARITY = { common:'#b8b8b8', uncommon:'#4fc36a', rare:'#4f9be0', epic:'#b06ae0', legendary:'#f0913c' };
+// On a phone, or anything without a mouse, the demo waits for your taps.
+const TAPS = matchMedia('(max-width:900px), (hover:none)').matches;
 const CHARGE = 400;
 
 const cv = $('map'), ctx = cv.getContext('2d');
 let W = 0, H = 0;
-function size() { const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-  W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+function size() { const dpr = Math.min(2, devicePixelRatio || 1);
+  W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
 size(); addEventListener('resize', size);
 
 const G = 110;
@@ -1245,7 +1390,36 @@ function at(s) {
 // runes exist only where the runner took one: they drop where you stand
 let runes = [];
 let s = 0, dist = 0, charge = 0, heading = null, trail = [], last = performance.now(), phase = 'run', pt = 0, offerN = 0, cur = null;
+let sideN = 0, optN = 0, holdFor = 2.4;
+const go = (ph) => { phase = ph; pt = 0; };
 const sheet = $('sheet'), opts = $('opts'), ring = $('ring');
+// The first offer and its scene are walked through the way the app's tutorial does it:
+// the map dims, a ring pulses round what to tap, a bubble says what to do, a finger taps.
+let guided = TAPS;
+const HINTS = [
+  ['Try it · 1 of 2', 'Pick a side', 'Tap the one you want to meet. The scene plays where you stand.'],
+  ['Try it · 2 of 2', 'Choose what you do', 'Tap one of the four. A hidden roll decides how it goes.'],
+];
+function hint(n) {
+  const on = guided && n >= 0;
+  ['spotDim', 'spotBub'].forEach(id => $(id).classList.toggle('on', on));
+  // the finger only on the tall side tiles (on the short choice tiles it would sit on
+  // words), and inside the tile, so it rides with it while the sheet is still rising
+  const hand = $('spotHand');
+  if (on && n === 0 && opts.children[0]) opts.children[0].appendChild(hand); else sheet.parentElement.appendChild(hand);
+  hand.classList.toggle('on', on && n === 0);
+  opts.classList.toggle('spot', on);
+  if (!on) return;
+  $('sbK').textContent = HINTS[n][0]; $('sbT').textContent = HINTS[n][1]; $('sbX').textContent = HINTS[n][2];
+  [...$('sbDots').children].forEach((d, i) => d.classList.toggle('on', i === n));
+}
+function pickSide(i) { if (phase !== 'offer') return; hint(-1); sideN = i; go('pick'); opts.classList.remove('wait'); opts.children[i].classList.add('tap'); opts.classList.add('dim'); }
+function pickOpt(i) { if (phase !== 'scene') return; hint(-1); guided = false; optN = i; go('tap'); opts.classList.remove('wait'); opts.children[i].classList.add('tap'); opts.classList.add('dim'); }
+// a tap on a side or a choice plays it at once, on a phone and on a desktop alike
+opts.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-i]'); if (!b) return;
+  if (phase === 'offer') pickSide(+b.dataset.i); else if (phase === 'scene') pickOpt(+b.dataset.i);
+});
 
 function project(x, y, cam, d) {
   // flat and heading-up, as the app opens a run (no tilt)
@@ -1268,17 +1442,42 @@ function setSheetOffer(o) {
   $('kIco').textContent = g(0xf0ae2); $('kName').textContent = 'Up ahead';
   $('kState').textContent = 'Left or right'; $('wave').classList.remove('still');
   opts.className = 'opts offer';
-  opts.innerHTML = o.sides.map(([k, line]) => { const m = KINDS[k];
-    return `<div class="side" style="--c:${m.c}"><div class="sOrb"><span class="mci">${g(m.ico)}</span></div><div class="sKind">${m.name}</div><div class="sLine">${line}</div></div>`; }).join('');
+  $('kState').textContent = TAPS ? 'Tap a side' : 'Left or right';
+  opts.innerHTML = o.sides.map((sd, i) => { const m = KINDS[sd.k];
+    return `<button type="button" class="side" data-i="${i}" style="--c:${m.c}"><div class="sOrb"><span class="mci">${g(m.ico)}</span></div><div class="sKind">${m.name}</div><div class="sLine">${sd.line}</div></button>`; }).join('');
+  opts.classList.toggle('wait', TAPS);
 }
-function setSheetScene(o) {
-  const k = KINDS[o.sides[o.pick][0]];
+function setSheetScene(sd) {
+  const k = KINDS[sd.k];
   sheet.classList.remove('offer');
   $('kBadge').style.background = 'transparent'; $('kBadge').style.border = `2px solid ${k.c}`; $('kIco').style.color = k.c;
-  $('kIco').textContent = g(k.ico); $('kName').textContent = o.title;
-  $('kState').textContent = 'Narrating'; $('wave').classList.remove('still');
-  opts.className = 'opts';
-  opts.innerHTML = o.opts.map((t, i) => `<div class="opt" data-n="${i + 1}">${t}</div>`).join('');
+  $('kIco').textContent = g(k.ico); $('kName').textContent = sd.title;
+  $('kState').textContent = TAPS ? 'Tap a choice' : 'Narrating'; $('wave').classList.remove('still');
+  opts.className = 'opts' + (TAPS ? ' wait' : '');
+  opts.innerHTML = sd.opts.map(([t], i) => `<button type="button" class="opt" data-i="${i}">${t}</button>`).join('');
+}
+// what a choice gave: an item drops the app's "found" card; anything else is the pill
+function showOutcome(r) {
+  if (r.item) {
+    const it = IT[r.item], c = RARITY[it.rarity], n = $('inote');
+    n.style.setProperty('--rc', c);
+    n.classList.toggle('glow', it.rarity === 'epic' || it.rarity === 'legendary');
+    n.innerHTML = `<div class="inBody"><div class="inBox"><span class="mci">${g(it.ico)}</span><i>${it.lv}</i></div>
+      <div class="inTxt"><div class="inLab">FOUND <span>· <span class="mci">${g(0xf0e10)}</span> IN YOUR PACK</span></div>
+      <div class="inName">${it.name}</div><div class="inMeta"><b>${it.rarity[0].toUpperCase() + it.rarity.slice(1)}</b> · ${it.kind}</div></div></div>
+      <div class="inFoot"><span class="mci">${g(0xf140b)}</span>${it.effect}</div><div class="inTime"></div>`;
+    void n.offsetWidth; n.classList.add('show');
+    return 3.6;
+  }
+  const parts = [];
+  if (r.txt) parts.push(r.txt);
+  if (r.gold) parts.push(`${r.gold > 0 ? '+' : '−'}${Math.abs(r.gold)} gold`);
+  if (r.hp) parts.push(`${r.hp > 0 ? '+' : '−'}${Math.abs(r.hp)} HP`);
+  const ico = r.ico ?? (r.gold > 0 ? 0xf124f : r.hp > 0 ? 0xf142e : r.hp < 0 || r.gold < 0 ? 0xf02d4 : 0xf070e);
+  const col = r.gold > 0 ? '#FFD700' : r.hp > 0 ? '#6BD46E' : r.hp < 0 || r.gold < 0 ? '#e0776f' : '#C4A04A';
+  $('resIco').textContent = g(ico); $('resIco').style.color = col; $('resTxt').textContent = parts.join(' · ');
+  $('result').classList.add('show');
+  return 2.4;
 }
 function setSheetWeaving() {
   $('kState').textContent = 'The fates are weaving…'; $('wave').classList.add('still');
@@ -1291,27 +1490,27 @@ function step(now) {
   // the runner never stops: only the charge waits while a scene is open
   if (!RM) { s += 40 * dt; dist += 72 * dt; }
   if (phase === 'run') {
-    if (!RM) charge += 72 * dt; else charge = CHARGE * .62;
+    if (!RM) charge += (TAPS && offerN > 0 ? 170 : 72) * dt; else charge = CHARGE * .62;
     if (s > LOOP) { s -= LOOP; trail = []; }
     setPeek(Math.min(1, charge / CHARGE));
     if (!RM && charge >= CHARGE) { phase = 'buzz'; pt = 0; sheet.classList.add('buzz'); }
   } else {
     pt += dt;
-    if (phase === 'buzz' && pt > .75) { phase = 'offer'; sheet.classList.remove('buzz'); setSheetOffer(o); sheet.classList.add('open'); }
-    else if (phase === 'offer' && pt > 3.9) { phase = 'pick'; opts.children[o.pick].classList.add('tap'); opts.classList.add('dim'); }
-    else if (phase === 'pick' && pt > 4.6) {
-      phase = 'scene'; setSheetScene(o);
-      const p = at(s); runes.push({ x: p.x, y: p.y, kind: o.sides[o.pick][0], state: 'found', t: now });
+    if (phase === 'buzz' && pt > .75) { go('offer'); sheet.classList.remove('buzz'); setSheetOffer(o); sheet.classList.add('open'); setTimeout(() => phase === 'offer' && hint(0), 450); }
+    else if (phase === 'offer' && !TAPS && pt > 3.9) pickSide(o.auto[0]);
+    else if (phase === 'pick' && pt > .7) {
+      go('scene'); setSheetScene(o.sides[sideN]); setTimeout(() => phase === 'scene' && hint(1), 450);
+      const p = at(s); runes.push({ x: p.x, y: p.y, kind: o.sides[sideN].k, state: 'found', t: now });
     }
-    else if (phase === 'scene' && pt > 7.6) { phase = 'tap'; opts.children[o.choice].classList.add('tap'); opts.classList.add('dim'); }
-    else if (phase === 'tap' && pt > 8.3) { phase = 'weave'; setSheetWeaving(); }
-    else if (phase === 'weave' && pt > 9.3) {
-      phase = 'result'; sheet.classList.remove('open');
-      $('resIco').textContent = g(o.res[0]); $('resIco').style.color = o.res[2]; $('resTxt').textContent = o.res[1];
-      $('result').classList.add('show'); const r = runes[runes.length - 1]; r.state = 'done'; r.t = now;
+    else if (phase === 'scene' && !TAPS && pt > 3) pickOpt(sideN === o.auto[0] ? o.auto[1] : 0);
+    else if (phase === 'tap' && pt > .7) { go('weave'); setSheetWeaving(); }
+    else if (phase === 'weave' && pt > 1) {
+      go('result'); sheet.classList.remove('open');
+      holdFor = showOutcome(o.sides[sideN].opts[optN][1]);
+      const r = runes[runes.length - 1]; r.state = 'done'; r.t = now;
       charge = 0; setPeek(0);
     }
-    else if (phase === 'result' && pt > 11) { $('result').classList.remove('show'); phase = 'run'; offerN++; }
+    else if (phase === 'result' && pt > holdFor) { $('result').classList.remove('show'); $('inote').classList.remove('show'); go('run'); offerN++; }
   }
   runes = runes.filter(r => r.state !== 'done' || now - r.t < 6000);
   const p = at(s);
