@@ -309,7 +309,7 @@ section + section { border-top:1px solid var(--line-q); }
 .actPhones { display:flex; justify-content:center; align-items:center; gap:28px; flex-wrap:wrap; }
 .actArrow { color:var(--brass); font-size:34px; opacity:.6; animation:nudge 1.8s ease-in-out infinite; }
 @keyframes nudge { 50% { transform:translateX(6px); opacity:1; } }
-@media (max-width:760px) { .actArrow { transform:rotate(90deg); animation:none; } }
+@media (max-width:760px) { .actArrow { animation:none; } .actArrow .mci { display:inline-block; transform:rotate(90deg); } }
 .appScr { position:absolute; inset:0; display:flex; flex-direction:column; background:#1a1008; font-family:var(--app); padding-top:26px; }
 .aHead { height:46px; flex-shrink:0; display:flex; align-items:center; gap:8px; padding:0 11px; border-bottom:1px solid #3a2a1a; }
 .aHeadIco { color:#C4A04A; font-size:16px; }
@@ -580,9 +580,40 @@ footer .brand svg { width:22px; height:22px; }
 .rv.in { opacity:1; transform:none; }
 .rv.d1 { transition-delay:.1s } .rv.d2 { transition-delay:.2s } .rv.d3 { transition-delay:.3s }
 
+.navWl { white-space:nowrap; }
+@media (max-width:900px) {
+  /* the words and the form first: the phone picture follows */
+  .phoneWrap { order:0; }
+}
 @media (max-width:640px) {
-  .wrap { padding:0 16px; } body { font-size:16px; } section { padding:72px 0; }
-  .sub { margin-top:60px; } .btn { white-space:normal; }
+  .wrap { padding:0 18px; } body { font-size:16px; } section { padding:60px 0; }
+  .sub { margin-top:52px; } .btn { white-space:normal; }
+  nav .wrap { height:58px; }
+  .navWl { padding:8px 12px; gap:6px; font-size:11.5px; border-radius:10px; }
+  .navWl .mci { font-size:16px; }
+  .hero { padding:26px 0 56px; gap:40px; }
+  h1 { font-size:2.15rem; margin-bottom:18px; }
+  h2 { font-size:1.55rem; }
+  .lede { font-size:1.06rem; }
+  .heroCopy .lede { margin-bottom:24px; }
+  .secHead { margin-bottom:24px; }
+  .sh { margin-bottom:30px; }
+  /* steps and features: icon beside the title, less padding */
+  .steps { gap:12px; }
+  .step { padding:18px 18px 18px 76px; }
+  .step .ico, .feat .ico { position:absolute; left:18px; top:18px; width:42px; height:42px; font-size:21px; margin:0; }
+  .step .n { font-size:2.4rem; right:14px; top:8px; }
+  .step h3, .feat h3 { margin-top:2px; padding-right:24px; }
+  .feat { position:relative; padding:18px 18px 20px 76px; }
+  /* the world's corner list: the label above its text */
+  .cornerList li { grid-template-columns:1fr; gap:4px; }
+  .cornerList li b { padding-top:0; }
+  .actPhones { gap:14px; }
+  .end { padding:72px 0 64px; }
+  .bigMark { width:88px; height:88px; margin-bottom:22px; }
+  .plan { padding:24px 22px; }
+  /* stacked, the Character tab needs no more height than its four rows */
+  #character .actPhones > .phone:first-child { height:560px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation:none !important; transition:none !important; }
@@ -608,7 +639,7 @@ footer .brand svg { width:22px; height:22px; }
     <div class="navLinks">
       <a href="#how">How it works</a><a href="#game">The game</a><a href="#character">Character</a><a href="#world">The world</a><a href="#activities">Activities</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a>
     </div>
-    <a class="btn sm" href="#join"><span class="mci">&#xf009e;</span>Join the waitlist</a>
+    <a class="btn sm navWl" href="#join" aria-label="Join the waitlist"><span class="mci">&#xf009e;</span>Waitlist</a>
   </div>
 </nav>
 
@@ -880,7 +911,7 @@ footer .brand svg { width:22px; height:22px; }
         </div>
       </div></div></div>
     </div>
-    <p class="note rv" style="text-align:center;margin-left:auto;margin-right:auto">The app's own Character tab and Abilities page. Scroll the one on the right.</p>
+    <p class="note rv" style="text-align:center;margin-left:auto;margin-right:auto">The app's own Character tab and Abilities page. Scroll the Abilities page.</p>
   </div>
 </section>
 
@@ -937,7 +968,7 @@ footer .brand svg { width:22px; height:22px; }
     <div class="secHead rv"><span class="num">05</span><span class="lbl">Activities</span></div>
     <div class="sh">
       <h2 class="rv">Every run, kept.</h2>
-      <p class="lede rv d1">Each run is saved with its route, its splits and every rune you found on it. This is the app's own Activities screen. Tap a run on the left and it opens on the right, the way it does on your phone.</p>
+      <p class="lede rv d1">Each run is saved with its route, its splits and every rune you found on it. This is the app's own Activities screen. Tap a run in the list and it opens in the screen beside it, the way it does on your phone.</p>
     </div>
     <div class="actPhones">
       <div class="phone rv"><div class="screen"><div class="appScr">
@@ -966,7 +997,7 @@ footer .brand svg { width:22px; height:22px; }
         <div class="aDone"><span class="mci">&#xf14f7;</span>Back to the chronicle</div>
       </div></div></div>
     </div>
-    <p class="note rv" style="text-align:center;margin-left:auto;margin-right:auto">Tap any run on the left. Scroll the one on the right.</p>
+    <p class="note rv" style="text-align:center;margin-left:auto;margin-right:auto">Tap any run in the list. Scroll the run that opens.</p>
   </div>
 </section>
 
